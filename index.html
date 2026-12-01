@@ -1,0 +1,4172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Layanan MaulzCy & Bergaransi 1×24Jam</title>
+    <style>
+        :root {
+            --primary: #f87171;
+            --primary-dark: #ef4444;
+            --secondary: #60a5fa;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --purple: #a78bfa;
+            --blacklight-bg: #070510;
+            --blacklight-surface: #110d24;
+            --blacklight-card: #17122f;
+            --blacklight-border: rgba(167, 139, 250, 0.24);
+            --text-main: #f3f4f6;
+            --text-muted: #a5a3bd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--blacklight-bg);
+            background-image:
+                radial-gradient(circle at 15% 12%, rgba(124, 58, 237, 0.22), transparent 42%),
+                radial-gradient(circle at 85% 18%, rgba(37, 99, 235, 0.18), transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(219, 39, 119, 0.14), transparent 45%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Gate / Halaman Masuk & Daftar Wajib Sebelum Masuk Toko */
+        .auth-gate {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.32), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.22), transparent 45%),
+                linear-gradient(135deg, #05040a 0%, #0d091f 55%, #190b28 100%);
+        }
+
+        .auth-box {
+            background: var(--blacklight-card);
+            border: 1px solid var(--blacklight-border);
+            color: var(--text-main);
+            width: 100%;
+            max-width: 440px;
+            border-radius: 16px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(139, 92, 246, 0.18);
+        }
+
+        .auth-brand {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .auth-brand .auth-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auth-brand p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #0b0818;
+            border: 1px solid rgba(167, 139, 250, 0.18);
+            padding: 5px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .auth-tab {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .auth-tab.active {
+            background: linear-gradient(135deg, #6d28d9, #4f46e5);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(109, 40, 217, 0.45);
+        }
+
+        .auth-hint {
+            background: rgba(96, 165, 250, 0.12);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: #bfdbfe;
+            font-size: 0.82rem;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .auth-error {
+            display: none;
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            color: #fecaca;
+            font-size: 0.85rem;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        /* Wrapper Aplikasi Toko (Tersembunyi sampai Masuk/Daftar) */
+        #storeApp {
+            display: none;
+        }
+
+        /* Header & Status Bar */
+        header {
+            background: rgba(12, 9, 27, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--blacklight-border);
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+        }
+
+        .role-pill {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .role-admin {
+            background: #fef08a;
+            color: #713f12;
+        }
+
+        .role-user {
+            background: rgba(167, 139, 250, 0.25);
+            border: 1px solid rgba(196, 181, 253, 0.45);
+            color: #ede9fe;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-saldo-pill {
+            background: rgba(139, 92, 246, 0.18);
+            border: 1px solid rgba(167, 139, 250, 0.42);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #f5f3ff;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .header-saldo-pill:hover {
+            background: rgba(139, 92, 246, 0.32);
+        }
+
+        .store-status {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #a7f3d0;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot-live {
+            height: 9px;
+            width: 9px;
+            background-color: #34d399;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+        }
+
+        /* Hamburger Button (Garis Tiga Atas Kanan) */
+        .hamburger-btn {
+            background: rgba(139, 92, 246, 0.16);
+            border: 1px solid rgba(167, 139, 250, 0.38);
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.2s;
+        }
+
+        .hamburger-btn:hover {
+            background: rgba(139, 92, 246, 0.32);
+        }
+
+        .hamburger-btn span {
+            display: block;
+            width: 22px;
+            height: 2.5px;
+            background-color: white;
+            border-radius: 2px;
+        }
+
+        /* Sidebar Navigation Drawer */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.72);
+            z-index: 1001;
+        }
+
+        .sidebar-drawer {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            height: 100%;
+            background: var(--blacklight-card);
+            border-left: 1px solid var(--blacklight-border);
+            color: var(--text-main);
+            z-index: 1002;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.7);
+            transition: right 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-drawer.open {
+            right: 0;
+        }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, #2e1065, #1e1b4b, #4c1d95);
+            border-bottom: 1px solid var(--blacklight-border);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-user-info {
+            padding: 15px 20px;
+            background: #120d26;
+            border-bottom: 1px solid rgba(167, 139, 250, 0.16);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .saldo-badge {
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #6ee7b7;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 10px 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-menu li button {
+            width: 100%;
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(167, 139, 250, 0.1);
+            transition: background 0.2s;
+        }
+
+        .sidebar-menu li button:hover {
+            background: rgba(139, 92, 246, 0.16);
+            color: #c4b5fd;
+        }
+
+        .sidebar-menu li button.admin-menu-item {
+            background: rgba(251, 191, 36, 0.12);
+            color: #fde68a;
+        }
+
+        .sidebar-menu li button.admin-menu-item:hover {
+            background: rgba(251, 191, 36, 0.22);
+        }
+
+        .sidebar-menu li button.btn-logout:hover {
+            background: rgba(239, 68, 68, 0.18);
+            color: #fca5a5;
+        }
+
+        /* Panel Khusus Admin Deposit & Kelola Saldo User */
+        .admin-deposit-section {
+            display: none;
+            background: #18122b;
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .admin-deposit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.25rem;
+        }
+
+        .admin-badge-box {
+            background: rgba(251, 191, 36, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fde047;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .admin-saldo-box {
+            background: var(--blacklight-surface);
+            border: 1px solid var(--blacklight-border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .admin-saldo-box h3 {
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            color: #fde68a;
+        }
+
+        .admin-saldo-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            align-items: center;
+        }
+
+        .admin-saldo-controls select,
+        .admin-saldo-controls input {
+            width: 100%;
+            padding: 9px 11px;
+            background: #0a0716;
+            color: var(--text-main);
+            border: 1px solid var(--blacklight-border);
+            border-radius: 8px;
+            font-size: 0.92rem;
+        }
+
+        .admin-saldo-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .deposit-req-card {
+            background: var(--blacklight-surface);
+            border: 1px solid var(--blacklight-border);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .deposit-req-info strong {
+            font-size: 1rem;
+            color: #ffffff;
+        }
+
+        .deposit-req-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .deposit-req-amount {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #6ee7b7;
+            margin-top: 4px;
+        }
+
+        .admin-action-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-approve {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .btn-approve:hover {
+            background: #047857;
+        }
+
+        .btn-reject {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .btn-reject:hover {
+            background: #b91c1c;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3.5rem 5% 2.5rem;
+            background: linear-gradient(180deg, rgba(23, 18, 47, 0.92) 0%, rgba(11, 8, 24, 0.72) 100%);
+            border-bottom: 1px solid var(--blacklight-border);
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            text-shadow: 0 0 24px rgba(139, 92, 246, 0.35);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(139, 92, 246, 0.14);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e9d5ff;
+        }
+
+        .btn-other-products {
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.42);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-other-products:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(219, 39, 119, 0.45);
+        }
+
+        /* Banner Highlight Produk Lainnya di Halaman Utama */
+        .other-products-promo-banner {
+            background: linear-gradient(135deg, #1b1138 0%, #3b146b 55%, #5c133b 100%);
+            border: 1px solid rgba(192, 132, 252, 0.38);
+            color: white;
+            border-radius: 18px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .other-products-promo-banner h3 {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .other-products-promo-banner p {
+            color: #e9d5ff;
+            font-size: 0.95rem;
+            max-width: 680px;
+        }
+
+        .promo-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .promo-chip {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #f5f3ff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            color: #ffffff;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            font-size: 1rem;
+        }
+
+        /* Filter & Pencarian Katalog Toko Gmail */
+        .store-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--blacklight-card);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--blacklight-border);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-search-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(167, 139, 250, 0.28);
+            background: #100c22;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #6d28d9;
+            color: white;
+            border-color: #a78bfa;
+        }
+
+        .btn-toolbar-other {
+            padding: 9px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(244, 114, 182, 0.55);
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-toolbar-other:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(219, 39, 119, 0.4);
+        }
+
+        .search-input {
+            padding: 9px 14px;
+            background: #0a0716;
+            color: var(--text-main);
+            border: 1px solid var(--blacklight-border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            min-width: 230px;
+        }
+
+        .search-input::placeholder {
+            color: #7c7899;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--blacklight-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--blacklight-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(192, 132, 252, 0.55);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(139, 92, 246, 0.16);
+        }
+
+        .stock-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .stock-ready {
+            background-color: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+
+        .stock-close {
+            background-color: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(248, 113, 113, 0.45);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            padding-right: 115px;
+            color: #ffffff;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #f472b6;
+            margin: 0.5rem 0;
+        }
+
+        .price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 1rem 0;
+            font-size: 0.92rem;
+            color: #d1cfe6;
+        }
+
+        .features-list li {
+            margin-bottom: 7px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .btn-order {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, opacity 0.2s;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-ready {
+            background-color: #059669;
+            color: white;
+        }
+
+        .btn-ready:hover {
+            background-color: #047857;
+        }
+
+        .btn-primary {
+            background-color: #4f46e5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #4338ca;
+        }
+
+        .btn-purple {
+            background-color: #7c3aed;
+            color: white;
+        }
+
+        .btn-purple:hover {
+            background-color: #6d28d9;
+        }
+
+        .btn-close {
+            background-color: #374151;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* ========================================================= */
+        /* TAMPILAN PRODUK LAINNYA + FITUR MARKETING (MODAL BESAR)   */
+        /* ========================================================= */
+        .modal-other-products .modal-content {
+            max-width: 1040px;
+            padding: 0;
+            overflow-x: hidden;
+            background: var(--blacklight-surface);
+        }
+
+        .marketing-hero-header {
+            background: linear-gradient(135deg, #0b0618 0%, #3b146b 55%, #701a4c 100%);
+            border-bottom: 1px solid var(--blacklight-border);
+            color: white;
+            padding: 26px 28px;
+            position: relative;
+        }
+
+        .marketing-hero-header .close-modal {
+            color: white;
+            background: rgba(255, 255, 255, 0.16);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            top: 18px;
+            right: 20px;
+        }
+
+        .marketing-flash-pill {
+            display: inline-block;
+            background: #fef08a;
+            color: #713f12;
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .marketing-perks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .marketing-perk-box {
+            background: rgba(10, 7, 22, 0.45);
+            border: 1px solid rgba(192, 132, 252, 0.28);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 0.85rem;
+            color: #f3e8ff;
+        }
+
+        .other-products-body {
+            padding: 24px 28px 30px;
+            background: var(--blacklight-bg);
+        }
+
+        .category-tabs-bar {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--blacklight-border);
+        }
+
+        .cat-tab-btn {
+            white-space: nowrap;
+            padding: 9px 14px;
+            border-radius: 9px;
+            border: 1px solid var(--blacklight-border);
+            background: var(--blacklight-card);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cat-tab-btn.active, .cat-tab-btn:hover {
+            background: #7c3aed;
+            color: white;
+            border-color: #c4b5fd;
+        }
+
+        .other-cat-panel {
+            display: none;
+        }
+
+        .other-cat-panel.active {
+            display: block;
+        }
+
+        .marketing-cta-strip {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #fde68a;
+        }
+
+        /* Nokos Virtual Builder Box */
+        .nokos-box {
+            background: var(--blacklight-card);
+            border: 1px solid var(--blacklight-border);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .nokos-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .nokos-table-wrap {
+            max-height: 360px;
+            overflow-y: auto;
+            border: 1px solid var(--blacklight-border);
+            border-radius: 10px;
+        }
+
+        .nokos-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+            color: var(--text-main);
+        }
+
+        .nokos-table th, .nokos-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(167, 139, 250, 0.14);
+            text-align: left;
+        }
+
+        .nokos-table th {
+            background: #100b22;
+            color: #e9d5ff;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        /* SMM Builder Box */
+        .smm-box {
+            background: var(--blacklight-card);
+            border: 1px solid var(--blacklight-border);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .smm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .smm-result-card {
+            background: #100b22;
+            border: 1px solid var(--blacklight-border);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        /* Kegunaan Toko Gmail Section */
+        .usage-section {
+            background: var(--blacklight-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--blacklight-border);
+        }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .usage-card {
+            background: var(--blacklight-surface);
+            border: 1px solid rgba(167, 139, 250, 0.18);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .usage-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .usage-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        .usage-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.6rem;
+            color: #ffffff;
+        }
+
+        .usage-card p {
+            font-size: 0.94rem;
+            color: #c8c6df;
+            text-align: justify;
+            margin-bottom: 0.75rem;
+        }
+
+        .usage-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: rgba(96, 165, 250, 0.16);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: #93c5fd;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        /* Panduan Lengkap Cara Order Sampai Selesai Section */
+        .howto-section {
+            background: var(--blacklight-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--blacklight-border);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .step-card {
+            background: rgba(251, 191, 36, 0.06);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            color: white;
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-card h4 {
+            font-size: 1.12rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .step-card p {
+            font-size: 0.93rem;
+            color: #c8c6df;
+            text-align: justify;
+        }
+
+        .tips-box {
+            margin-top: 1.75rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 5px solid #34d399;
+            padding: 1.25rem 1.5rem;
+            border-radius: 10px;
+            font-size: 0.94rem;
+            color: #d1fae5;
+        }
+
+        .tips-box ul {
+            margin-top: 0.5rem;
+            padding-left: 1.2rem;
+        }
+
+        .tips-box li {
+            margin-bottom: 0.35rem;
+        }
+
+        /* Service Quality / Hasil Pelayanan Section */
+        .service-section {
+            background: var(--blacklight-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--blacklight-border);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .service-item {
+            background: var(--blacklight-surface);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #a78bfa;
+        }
+
+        .service-item h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .service-item p {
+            font-size: 0.95rem;
+            color: #c8c6df;
+            text-align: justify;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            background: linear-gradient(135deg, #140f2c, #1f143d);
+            border: 1px solid var(--blacklight-border);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+        }
+
+        .stat-box h2 {
+            font-size: 2rem;
+            color: #fbbf24;
+        }
+
+        .stat-box p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .stat-sub {
+            display: block;
+            font-size: 0.75rem;
+            color: #c4b5fd;
+            margin-top: 4px;
+        }
+
+        /* Floating Live Notification Toast */
+        .live-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--blacklight-card);
+            border: 1px solid var(--blacklight-border);
+            border-left: 5px solid #34d399;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            max-width: 360px;
+            z-index: 999;
+            transform: translateX(-150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .live-toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .toast-buyer {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .toast-stars {
+            color: #fbbf24;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .toast-review {
+            font-size: 0.85rem;
+            color: #d1cfe6;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .toast-product {
+            font-size: 0.8rem;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            color: #e9d5ff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Modal System */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1005;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background-color: var(--blacklight-card);
+            color: var(--text-main);
+            border: 1px solid var(--blacklight-border);
+            padding: 25px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 540px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: #ffffff;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #e2e0f5;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            background: #0a0716;
+            color: var(--text-main);
+            border: 1px solid var(--blacklight-border);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group input::placeholder {
+            color: #7c7899;
+        }
+
+        /* Styling khusus fitur menu */
+        .trx-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            color: var(--text-main);
+        }
+
+        .trx-table th, .trx-table td {
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            padding: 8px;
+            text-align: left;
+        }
+
+        .trx-table th {
+            background: #100b22;
+            color: #e9d5ff;
+        }
+
+        .status-pill {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .status-sukses { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+        .status-pending { background: rgba(251, 191, 36, 0.2); color: #fde047; }
+        .status-ditolak { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 15px;
+            border: 1px solid var(--blacklight-border);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            background: var(--blacklight-surface);
+        }
+
+        .contact-btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .contact-btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .nominal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .nominal-btn {
+            padding: 8px;
+            border: 1px solid var(--blacklight-border);
+            background: #100b22;
+            color: var(--text-main);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .nominal-btn:hover {
+            background: rgba(139, 92, 246, 0.24);
+            border-color: #c4b5fd;
+        }
+
+        .claim-wa-box {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #d1fae5;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        footer {
+            background: #06040e;
+            border-top: 1px solid var(--blacklight-border);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .store-status { display: none; }
+            .header-saldo-pill { font-size: 0.78rem; padding: 5px 10px; }
+            .search-input, .toolbar-search-group, .btn-toolbar-other { width: 100%; }
+            .live-toast {
+                left: 10px;
+                right: 10px;
+                max-width: calc(100% - 20px);
+                bottom: 10px;
+            }
+            .hero h1 { font-size: 1.7rem; }
+            .other-products-body { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================================= -->
+    <!-- GERBANG WAJIB MASUK / DAFTAR (FIREBASE AUTH + DATABASE)    -->
+    <!-- ========================================================= -->
+    <div class="auth-gate" id="authGate">
+        <div class="auth-box">
+            <div class="auth-brand">
+                <div class="auth-logo"><span>📧</span> PUSAT LAYANAN MAULZCY</div>
+                <p>Silakan <strong>Daftar</strong> atau <strong>Masuk</strong> terlebih dahulu untuk mengakses toko & saldo.</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">MASUK</button>
+                <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">DAFTAR</button>
+            </div>
+
+            <div class="auth-hint" id="authHint">
+                <strong>🔔 New Update MaulzCy, Dapatkan Diskon Besar-besaran</strong>                
+            </div>
+
+            <div class="auth-error" id="authError"></div>
+
+            <!-- Form Masuk -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Terdaftar</label>
+                    <input type="email" id="loginEmail" required placeholder="nama@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Masukkan password">
+                </div>
+                <button type="submit" class="btn-order btn-primary" id="btnLoginSubmit">Masuk ke Toko</button>
+            </form>
+
+            <!-- Form Daftar -->
+            <form id="registerForm" style="display: none;" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="regName" required placeholder="Contoh: Andi Wijaya">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" required placeholder="nama@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp</label>
+                    <input type="tel" id="regWA" required placeholder="081234567890">
+                </div>
+                <div class="form-group">
+                    <label>Password (Minimal 6 Karakter)</label>
+                    <input type="password" id="regPassword" required minlength="6" placeholder="Buat password">
+                </div>
+                <button type="submit" class="btn-order btn-ready" id="btnRegisterSubmit">Daftar & Masuk Sekarang</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- APLIKASI TOKO GMAIL UTAMA (MUNCUL SETELAH MASUK / DAFTAR)  -->
+    <!-- ========================================================= -->
+    <div id="storeApp">
+        <!-- Header dengan Saldo & Garis Tiga Atas Kanan -->
+        <header>
+            <div class="logo">
+                <span>📧</span> PUSAT LAYANAN MAULZCY
+                <span class="role-pill role-user" id="headerRoleBadge">USER</span>
+            </div>
+            <div class="header-right">
+                <button type="button" class="header-saldo-pill" onclick="openFeatureModal('depositModal')" title="Klik untuk Isi Saldo">
+                    💰 <span id="headerSaldoText">Rp 0</span>
+                </button>
+                <div class="store-status">
+                    <span class="dot-live"></span> Server Otomatis: ONLINE (24/7)
+                </div>
+                <!-- Tombol Garis Tiga Atas Kanan -->
+                <button type="button" class="hamburger-btn" onclick="toggleSidebar()" aria-label="Menu Navigasi">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Overlay & Sidebar Menu Garis Tiga -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+        <aside class="sidebar-drawer" id="sidebarDrawer">
+            <div class="sidebar-header">
+                <strong style="font-size: 1.1rem;">Menu Pelanggan</strong>
+                <span style="font-size: 1.6rem; cursor: pointer; line-height: 1;" onclick="toggleSidebar()">&times;</span>
+            </div>
+            <div class="sidebar-user-info">
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Halo, <span id="sidebarRoleLabel">Member</span></div>
+                    <strong id="sidebarUserName">Member</strong>
+                </div>
+                <div class="saldo-badge" id="sidebarSaldo">Rp 0</div>
+            </div>
+            <ul class="sidebar-menu">
+                <li id="adminMenuLi" style="display: none;">
+                    <button type="button" class="admin-menu-item" onclick="openFeatureModal('adminDepositModal')">🛡️ Kelola Saldo & Deposit (Admin)</button>
+                </li>
+                <li><button type="button" onclick="openOtherProductsModal()">🛍️ Produk Lainnya</button></li>
+                <li><button type="button" onclick="openFeatureModal('profilModal')">👤 Profil Akun</button></li>
+                <li><button type="button" onclick="openFeatureModal('depositModal')">💳 Deposit Saldo</button></li>
+                <li><button type="button" onclick="openFeatureModal('riwayatModal')">📜 Riwayat Transaksi</button></li>
+                <li><button type="button" onclick="openFeatureModal('bantuanModal')">🎧 Bantuan</button></li>
+                <li><button type="button" class="btn-logout" onclick="handleLogout()">🚪 Keluar (Logout)</button></li>
+            </ul>
+            <div style="padding: 15px 20px; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid rgba(167, 139, 250, 0.16);">
+                Database: <strong></strong>
+            </div>
+        </aside>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Menyediakan Berbagai Produk Digital Dengan Garansi 1×24Jam</h1>
+            <p>Cocok Untuk Open Bisnis Sendiri Maupun Ngestock Produk Sendiri Untuk Dijual Kembali Dan Dapatkan Diskon Di MaulzCy sebesar 15% Untuk Pertama Kali Order</p>
+            <div class="badge-container" style="margin-bottom: 18px;">
+                <div class="badge">⚡ Beli Instan Pakai Saldo</div>
+                <div class="badge">📲 Ambil Data Gmail via WA Owner</div>
+                <div class="badge">🌐 IP Indonesia & USA</div>
+                <div class="badge">📱 Format Email:Pass:Recovery</div>
+            </div>
+            <div>
+                <button type="button" class="btn-other-products" onclick="openOtherProductsModal()">
+                    🛍️ Produk Lengkap MaulzCy
+                </button>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- BANNER MARKETING PRODUK LAINNYA -->
+            <section class="other-products-promo-banner">
+                <div>
+                    <span class="promo-chip" style="background:#fef08a;color:#713f12;border:none;margin-bottom:8px;">🔥 PROMO 15% UNTUK PERTAMA KALI ORDER</span>
+                    <h3>Butuh Panel Ptero, Suntik Social Media, Nokos Virtual, Sewa Bot?</h3>
+                    <p>Klik tombol di samping untuk membuka tampilan <strong>Produk Lainnya</strong> </p>
+                    <div class="promo-chips">
+                        <span class="promo-chip">🖥️ Panel Ptero 1GB–10GB & Unli/Reseller/Admin/Owner</span>
+                        <span class="promo-chip">📲 Nokos Virtual</span>
+                        <span class="promo-chip">📣 Suntik Social Media</span>
+                        <span class="promo-chip">👑 CapCut, Netflix, Spotify, Canva Pro & Lainnya</span>
+                    </div>
+                </div>
+                <div>
+                    <button type="button" class="btn-other-products" onclick="openOtherProductsModal()">
+                        🚀 Lihat Produk Lainnya
+                    </button>
+                </div>
+            </section>
+
+            <!-- PANEL KHUSUS ADMIN: TAMBAH/HAPUS SALDO USER & TERIMA/TOLAK DEPOSIT -->
+            <section class="admin-deposit-section" id="adminDepositPanel">
+                <div class="admin-deposit-header">
+                    <div>
+                        <h2 style="font-size: 1.45rem; color: #fde68a;">🛡️ Panel Admin: Kelola Saldo User & Deposit</h2>
+                        <p style="font-size: 0.9rem; color: #fcd34d;">Tambah atau hapus saldo akun user secara langsung, serta Terima atau Tolak pengajuan deposit user.</p>
+                    </div>
+                    <span class="admin-badge-box">AKSES TERBATAS: ADMIN</span>
+                </div>
+
+                <!-- Fitur Khusus Admin: Tambah Saldo & Hapus Saldo User -->
+                <div class="admin-saldo-box">
+                    <h3>💰 Tambah Saldo / Hapus Saldo Akun User</h3>
+                    <div class="admin-saldo-controls">
+                        <select id="adminTargetUserSelect" onchange="renderAdminSaldoPreview()">
+                            <option value="">-- Pilih Akun User --</option>
+                        </select>
+                        <input type="number" id="adminSaldoAmountInput" placeholder="Nominal (Rp)" min="1" value="10000">
+                        <div class="admin-saldo-btns">
+                            <button type="button" class="btn-approve" onclick="adminAdjustSaldo('add')">+ Tambah Saldo</button>
+                            <button type="button" class="btn-reject" onclick="adminAdjustSaldo('remove')">- Hapus Saldo</button>
+                        </div>
+                    </div>
+                    <div id="adminSelectedUserSaldoInfo" style="margin-top: 8px; font-size: 0.85rem; color: var(--text-muted);">
+                        Pilih akun user untuk melihat saldo saat ini.
+                    </div>
+                </div>
+
+                <!-- Daftar Pengajuan Deposit User: Tombol Terima / Tolak -->
+                <div id="adminDepositListInline">
+                    <!-- Diisi otomatis oleh JavaScript -->
+                </div>
+            </section>
+
+            <!-- Stats Bar: Total User, Total Transaksi & Rate -->
+            <div class="stats-bar">
+                <div class="stat-box">
+                    <h2 id="statTotalUser">347</h2>
+                    <p>Total User</p>
+                    <span class="stat-sub"></span>
+                </div>
+                <div class="stat-box">
+                    <h2 id="statTotalTransaksi">254</h2>
+                    <p>Total Transaksi</p>
+                    <span class="stat-sub"></span>
+                </div>
+                <div class="stat-box">
+                    <h2 id="statTotalRate">9,7 / 10 ⭐</h2>
+                    <p>Total Rate</p>
+                    <span class="stat-sub"</span>
+                </div>
+                <div class="stat-box">
+                    <h2>24 Jam</h2>
+                    <p>Dukungan Teknis & Garansi</p>
+                    <span class="stat-sub">Respon Cepat & Aman</span>
+                </div>
+            </div>
+
+            <!-- Katalog Produk & Status Stok -->
+            <h2 class="section-title">Katalog Produk Gmail & Status Stok Real-Time</h2>
+            <p class="section-subtitle">Pilih jenis akun Gmail sesuai kebutuhan proyek Anda. Stok Ready diperbarui otomatis setiap 5–10 menit (30–545). Gunakan <strong>Saldo Akun</strong> untuk checkout instan, atau klik <strong>Produk Lainnya</strong> di dekat kolom pencarian.</p>
+
+            <!-- Toolbar Filter Stok, Pencarian & Tombol Produk Lainnya -->
+            <div class="store-toolbar">
+                <div class="filter-buttons">
+                    <button type="button" class="filter-btn active" onclick="filterProducts('all', this)">Semua Stok</button>
+                    <button type="button" class="filter-btn" onclick="filterProducts('ready', this)">● Stok Ready</button>
+                    <button type="button" class="filter-btn" onclick="filterProducts('close', this)">✖ Stok Close</button>
+                </div>
+                <div class="toolbar-search-group">
+                    <input type="text" class="search-input" id="productSearch" onkeyup="applyProductFilters()" placeholder="🔍 Cari jenis akun Gmail...">
+                    <button type="button" class="btn-toolbar-other" onclick="openOtherProductsModal()">🛍️ Produk Lainnya</button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Produk 1: READY -->
+                <div class="card" data-stock="ready" data-stock-key="gmail_fresh">
+                    <div>
+                        <span class="stock-badge stock-ready">● STOK READY (420)</span>
+                        <h3>Gmail Fresh Tanpa Verifikasi</h3>
+                        <div class="price">Rp 8.500 <span>/ akun</span></div>
+                        <ul class="features-list">
+                            <li>✅ Pembuatan manual (bukan bot)</li>
+                            <li>✅ Dilengkapi Email Pemulihan (Recovery)</li>
+                            <li>✅ IP Indonesia bersih & aman</li>
+                            <li>✅ Cocok untuk daftar sosmed & game</li>
+                            <li>✅ Garansi ganti baru jika gagal login pertama</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-order btn-ready" onclick="openOrderModal('Gmail Fresh Tanpa Verifikasi', 8500, 'akun')">Order Sekarang</button>
+                </div>
+
+                <!-- Produk 2: READY -->
+                <div class="card" data-stock="ready" data-stock-key="gmail_pva">
+                    <div>
+                        <span class="stock-badge stock-ready">● STOK READY (185)</span>
+                        <h3>Gmail Verified Nomor (PVA)</h3>
+                        <div class="price">Rp 15.000 <span>/ akun</span></div>
+                        <ul class="features-list">
+                            <li>✅ Sudah verifikasi nomor HP aktif</li>
+                            <li>✅ Ketahanan tinggi anti-sesi/suspend</li>
+                            <li>✅ Bebas akses YouTube, Drive & Playstore</li>
+                            <li>✅ Bisa ganti password & email recovery</li>
+                            <li>✅ Garansi penuh 7 hari pemakaian</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-order btn-ready" onclick="openOrderModal('Gmail Verified Nomor (PVA)', 15000, 'akun')">Order Sekarang</button>
+                </div>
+
+                <!-- Produk 3: READY -->
+                <div class="card" data-stock="ready" data-stock-key="gmail_aged">
+                    <div>
+                        <span class="stock-badge stock-ready">● STOK READY (64)</span>
+                        <h3>Gmail Tua (Aged 2018 - 2021)</h3>
+                        <div class="price">Rp 45.000 <span>/ akun</span></div>
+                        <ul class="features-list">
+                            <li>✅ Umur akun 5 - 8 tahun (High Trust)</li>
+                            <li>✅ Sangat kuat untuk Google Ads & AdSense</li>
+                            <li>✅ Minim verifikasi ulang saat pindah device</li>
+                            <li>✅ Riwayat aktivitas natural & aman</li>
+                            <li>✅ Garansi login & penggantian 14 hari</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-order btn-ready" onclick="openOrderModal('Gmail Tua (Aged 2018 - 2021)', 45000, 'akun')">Order Sekarang</button>
+                </div>
+
+                <!-- Produk 4: CLOSE -->
+                <div class="card" data-stock="close">
+                    <div>
+                        <span class="stock-badge stock-close">✖ STOK CLOSE</span>
+                        <h3>Gmail USA / Bule Premium</h3>
+                        <div class="price">Rp 18.000 <span>/ akun</span></div>
+                        <ul class="features-list">
+                            <li>✅ Registrasi menggunakan IP Amerika (USA)</li>
+                            <li>✅ Nama profil bule natural</li>
+                            <li>✅ Cocok untuk survey luar & CPA</li>
+                            <li>✅ Lengkap dengan recovery email</li>
+                            <li>⏳ Restock dijadwalkan besok pukul 10.00 WIB</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-order btn-close" disabled>Stok Habis / Close</button>
+                </div>
+
+                <!-- Produk 5: CLOSE -->
+                <div class="card" data-stock="close">
+                    <div>
+                        <span class="stock-badge stock-close">✖ STOK CLOSE</span>
+                        <h3>Paket Borongan 100 Akun Gmail</h3>
+                        <div class="price">Rp 750.000 <span>/ paket</span></div>
+                        <ul class="features-list">
+                            <li>✅ Hemat Rp 100.000 dari harga satuan</li>
+                            <li>✅ File dikirim rapi dalam format Excel/TXT</li>
+                            <li>✅ Semua akun sudah dicek live sebelum kirim</li>
+                            <li>✅ Bonus 5 akun cadangan</li>
+                            <li>⏳ Kuota harian penuh (Close sementara)</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-order btn-close" disabled>Stok Habis / Close</button>
+                </div>
+
+                <!-- Produk 6: READY -->
+                <div class="card" data-stock="ready" data-stock-key="gmail_yt">
+                    <div>
+                        <span class="stock-badge stock-ready">● STOK READY (32)</span>
+                        <h3>Gmail + Channel YouTube Tua</h3>
+                        <div class="price">Rp 65.000 <span>/ akun</span></div>
+                        <ul class="features-list">
+                            <li>✅ Sudah termasuk channel YouTube lama</li>
+                            <li>✅ Siap upload video tanpa limit harian ketat</li>
+                            <li>✅ Aman untuk optimasi SEO & komentar</li>
+                            <li>✅ Data lengkap sampai ke akar</li>
+                            <li>✅ Garansi penuh 14 hari</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-order btn-ready" onclick="openOrderModal('Gmail + Channel YouTube Tua', 65000, 'akun')">Order Sekarang</button>
+                </div>
+            </div>
+
+            <!-- Kegunaan Akun dari Toko Gmail Secara Lengkap -->
+            <section class="usage-section">
+                <h2 class="section-title">Kegunaan Akun Gmail dari Toko Kami</h2>
+                <p class="section-subtitle">
+                    Setiap jenis akun memiliki karakteristik dan tingkat kepercayaan (trust score) berbeda. Berikut adalah berbagai kegunaan utama akun Gmail yang dapat Anda manfaatkan sesuai bidang pekerjaan atau bisnis Anda:
+                </p>
+                <div class="usage-grid">
+                    <div class="usage-card">
+                        <span class="usage-icon">📈</span>
+                        <h4>1. Digital Marketing, Google Ads & Bisnis</h4>
+                        <p>Akun Gmail Tua (Aged) dan Verified Nomor sangat berguna untuk mengelola kampanye promosi digital, memisahkan email operasional perusahaan dari email pribadi, serta membangun kredibilitas komunikasi dengan klien atau vendor. Riwayat akun yang lebih matang membantu meminimalkan hambatan verifikasi saat penyiapan aset iklan.</p>
+                        <span class="usage-tag">Rekomendasi: Gmail Tua & PVA</span>
+                    </div>
+
+                    <div class="usage-card">
+                        <span class="usage-icon">🎬</span>
+                        <h4>2. Konten Kreator & Optimasi YouTube</h4>
+                        <p>Cocok bagi kreator yang ingin mengelola banyak channel bertema (niche channel), melakukan riset pasar, menguji performa thumbnail/judul, atau mengelola jadwal publikasi konten secara terpisah. Pilihan akun dengan channel lama membantu mempermudah alur kerja pembuatan konten harian.</p>
+                        <span class="usage-tag">Rekomendasi: Gmail + YT Tua / PVA</span>
+                    </div>
+
+                    <div class="usage-card">
+                        <span class="usage-icon">🧪</span>
+                        <h4>3. Testing Aplikasi, QA & Pengembangan Sistem</h4>
+                        <p>Tim developer, tester aplikasi, dan pemilik produk digital membutuhkan banyak alamat email aktif untuk menguji alur pendaftaran pengguna (sign-up), pengiriman email verifikasi OTP, pengujian notifikasi sistem, serta simulasi berbagai peran pengguna tanpa mencampur data akun utama.</p>
+                        <span class="usage-tag">Rekomendasi: Gmail Fresh / PVA</span>
+                    </div>
+
+                    <div class="usage-card">
+                        <span class="usage-icon">📱</span>
+                        <h4>4. Registrasi Layanan & Manajemen Multi-Akun</h4>
+                        <p>Memudahkan pendaftaran ke berbagai platform digital, forum komunitas, layanan cloud/penyimpanan, maupun manajemen akun terpisah agar data pekerjaan, hobi, dan proyek tidak saling bertumpuk. Dengan adanya email pemulihan (recovery), Anda memiliki kendali penuh untuk mengamankan akun setelah diterima.</p>
+                        <span class="usage-tag">Rekomendasi: Gmail Fresh & PVA</span>
+                    </div>
+
+                    <div class="usage-card">
+                        <span class="usage-icon">🌍</span>
+                        <h4>5. Kebutuhan Wilayah Tertentu (Lokal & Luar Negeri)</h4>
+                        <p>Tersedia pilihan akun dengan profil dan jejak registrasi yang menyesuaikan kebutuhan target pasar atau platform tertentu—baik untuk kebutuhan lokal Indonesia maupun kebutuhan luar negeri seperti wilayah USA saat stok tersedia.</p>
+                        <span class="usage-tag">Rekomendasi: IP ID / USA (Saat Ready)</span>
+                    </div>
+
+                    <div class="usage-card">
+                        <span class="usage-icon">🗂️</span>
+                        <h4>6. Pemisahan Arsip, Dokumen & Aset Digital</h4>
+                        <p>Sangat efektif untuk mengarsipkan file proyek, catatan riset, atau aset digital per klien/kampanye secara rapi menggunakan Google Drive dan Gmail terpisah. Jika suatu saat satu proyek selesai atau dialihkan ke anggota tim lain, aksesnya lebih mudah diatur tanpa mengganggu akun utama.</p>
+                        <span class="usage-tag">Rekomendasi: Gmail PVA / Tua</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panduan Lengkap Cara Order Sampai Selesai -->
+            <section class="howto-section">
+                <h2 class="section-title">Cara Order Sampai Selesai (Langkah demi Langkah)</h2>
+                <p class="section-subtitle">
+                    Proses pemesanan dirancang sederhana dan cepat agar Anda bisa segera menerima data akun dan menggunakannya tanpa kebingungan.
+                </p>
+                <div class="steps-container">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4>Daftar / Masuk & Ajukan Deposit</h4>
+                        <p>Buat akun baru pada halaman <strong>DAFTAR</strong> atau <strong>MASUK</strong> menggunakan email & password Anda. Setelah masuk, buka menu <strong>Deposit Saldo</strong> untuk memilih nominal & metode pembayaran, lalu kirim format deposit ke WhatsApp Owner dan tunggu verifikasi <strong>Terima</strong> dari Admin.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4>Pilih Produk & Atur Jumlah</h4>
+                        <p>Pilih produk berstatus <strong>STOK READY</strong> pada katalog atau buka <strong>Produk Lainnya</strong> lalu klik <strong>Order Sekarang</strong>. Masukkan jumlah/paket yang ingin dibeli—total biaya akan terhitung otomatis dan memastikan saldo Anda mencukupi.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4>Checkout Potong Saldo di Website</h4>
+                        <p>Pilih metode pembayaran <strong>Saldo Akun</strong> lalu klik <strong>Beli Sekarang (Potong Saldo)</strong>. Saldo Anda akan otomatis terpotong di database dan pesanan tercatat di Riwayat Transaksi.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h4>Ambil Data / Pesanan ke WhatsApp Owner</h4>
+                        <p>Setelah order berhasil, klik tombol <strong>Ambil Data / Konfirmasi ke WhatsApp Owner</strong> untuk mengambil data akun atau mempercepat pemrosesan layanan Anda bersama Owner.</p>
+                    </div>
+                </div>
+
+                <div class="tips-box">
+                    <strong>💡 Tips Penting Agar Akun Awet & Transaksi Lancar:</strong>
+                    <ul>
+                        <li><strong>Simpan & Amankan Data:</strong> Segera catat dan amankan data akun yang diterima dari Owner, serta perbarui informasi keamanan/pemulihan sesuai panduan setelah login pertama berhasil.</li>
+                        <li><strong>Hindari Login Massal Terlalu Cepat:</strong> Jika membeli banyak akun sekaligus, lakukan login secara bertahap dan hindari berpindah-pindah jaringan/IP secara ekstrem dalam waktu singkat.</li>
+                        <li><strong>Pantau Saldo & Riwayat:</strong> Seluruh saldo dan riwayat transaksi tersinkronisasi dengan akun Anda di Firebase sehingga aman meskipun dibuka di perangkat lain.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Standar & Hasil Pelayanan Panjang -->
+            <section class="service-section">
+                <h2 class="section-title">Standar Kualitas & Hasil Pelayanan Kami</h2>
+                <p class="section-subtitle">
+                    Kami tidak sekadar menjual akun, tetapi memastikan setiap pembeli mendapatkan pengalaman transaksi yang aman, cepat, dan siap pakai tanpa kendala teknis.
+                </p>
+                <div class="service-grid">
+                    <div class="service-item">
+                        <h4>1. Proses Pembuatan Organik & IP Bersih</h4>
+                        <p>Setiap akun Gmail yang kami sediakan dibuat secara manual menggunakan perangkat fisik dan rotasi jaringan IP residensial yang bersih dari daftar hitam (blacklist). Hal ini memastikan akun memiliki tingkat kepercayaan (trust score) yang tinggi di sistem keamanan Google, sehingga jauh lebih tahan terhadap pemblokiran massal atau permintaan verifikasi ulang yang merepotkan saat pertama kali Anda gunakan.</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>2. Pengecekan Ganda Sebelum Pengiriman (Quality Control)</h4>
+                        <p>Sebelum data akun dikirimkan kepada pembeli, tim sistem kami melakukan pengecekan status aktif (live checker) satu per satu untuk memastikan tidak ada akun yang terkunci, dinonaktifkan, atau salah kata sandi. Data dikirimkan dalam format yang sangat rapi dan terstruktur (Email | Password | Email Pemulihan) sehingga memudahkan Anda dalam melakukan manajemen akun dalam jumlah satuan maupun ratusan.</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>3. Panduan Login Aman & Garansi Penggantian Penuh</h4>
+                        <p>Kami menyertakan panduan teknis lengkap mengenai cara login yang benar (seperti manajemen cache browser, penggunaan mode penyamaran, serta jeda waktu login) agar akun tetap awet di perangkat Anda. Apabila ditemukan akun yang bermasalah pada saat login pertama kali, layanan pelanggan kami siap mengganti dengan unit baru secara gratis tanpa prosedur yang berbelit-belit.</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>4. Kecepatan Respon & Pengiriman Kilat</h4>
+                        <p>Kami memahami bahwa waktu sangat berharga bagi kelancaran bisnis dan proyek digital Anda. Oleh karena itu, sistem pemrosesan pesanan kami dirancang untuk merespons dalam hitungan menit. Baik Anda memesan 5 akun untuk kebutuhan pribadi maupun 500 akun untuk kebutuhan agensi, pesanan akan segera diproses dan dikirimkan langsung ke WhatsApp atau Email Anda sesaat setelah konfirmasi pembayaran diterima.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Floating Live Notification Testimoni -->
+        <div class="live-toast" id="liveToast">
+            <div class="toast-header">
+                <span>✅ Transaksi Berhasil • <span id="toastTime">Baru saja</span></span>
+                <span class="toast-stars" id="toastStars">★★★★★</span>
+            </div>
+            <div class="toast-buyer" id="toastBuyer">luytim</div>
+            <div class="toast-product" id="toastProduct">membeli 1× Gmail fresh</div>
+            <div class="toast-review" id="toastReview">"mntep bg dikira scam, nnti mw order lgi dh"</div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MODAL PRODUK LAINNYA + FITUR MARKETING LENGKAP            -->
+        <!-- ========================================================= -->
+        <div class="modal modal-other-products" id="otherProductsModal">
+            <div class="modal-content">
+                <div class="marketing-hero-header">
+                    <span class="close-modal" onclick="closeModal('otherProductsModal')">&times;</span>
+                    <span class="marketing-flash-pill">⚡ PUSAT LAYANAN MAULZCY & BERGARANSI TEPAT WAKTU</span>
+                    <h2 style="font-size: 1.65rem; margin-bottom: 6px;">PRODUK LAINNYA YANG DIMILIKI MAULZCY</h2>
+                    <p style="font-size: 0.92rem; color: #e0e7ff; max-width: 820px;">
+                        <strong>🔔 NEW UPDATE JAM OPERASIONAL MAULZCY</strong>, <strong>OPEN [06:00-22:30 WIB] ~ CLOSE [23:00-04:00 WIB]</strong> <strong></strong></strong> <strong></strong></strong> <strong> </strong> <strong></strong> <strong>  </strong> <strong>  </strong>  <strong></strong>
+                    </p>
+
+                    <div class="marketing-perks-grid">
+                        <div class="marketing-perk-box">
+                            <strong>💎 Peluang Cuan Reseller</strong><br>
+                            Bisa ambil Panel Reseller/Admin/Owner, Murid Unban, & SMM untuk dijual kembali.
+                        </div>
+                        <div class="marketing-perk-box">
+                            <strong>⚡ Proses Cepat & Transparan</strong><br>
+                            Harga jelas tiap paket/kualitas, bayar pakai Saldo Akun atau konfirmasi WA.
+                        </div>
+                        <div class="marketing-perk-box">
+                            <strong>🌍 270+ Negara Nokos OTP</strong><br>
+                            Pilih platform OTP, negara, & operator dengan rentang harga Rp 8.000 – Rp 70.000.
+                        </div>
+                        <div class="marketing-perk-box">
+                            <strong>🛡️ Support & Garansi</strong><br>
+                            Panduan lengkap + bantuan teknis langsung via WhatsApp Owner.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="other-products-body">
+                    <div class="marketing-cta-strip">
+                        <div>
+                            <strong>🎯 Promo Marketing Hari Ini:</strong> Berlaku harga spesial untuk paket <em>Panel Unli & Reseller</em>, <em>Suntik Sosmed HQ/Garansi</em>, dan <em>Bundling Apps Premium</em>!
+                        </div>
+                        <button type="button" class="btn-approve" onclick="openFeatureModal('depositModal')">+ Topup Saldo Dulu</button>
+                    </div>
+
+                    <!-- Tab Kategori Produk Lainnya -->
+                    <div class="category-tabs-bar" id="otherCategoryTabs">
+                        <button type="button" class="cat-tab-btn active" onclick="switchOtherCategory('ptero', this)">🖥️ Panel Ptero & Roles</button>
+                        <button type="button" class="cat-tab-btn" onclick="switchOtherCategory('unban_bot_web', this)">🔓 Murid/Jasa Unban, Bot, Web & Domain</button>
+                        <button type="button" class="cat-tab-btn" onclick="switchOtherCategory('ppob', this)">⚡ PLN, Pulsa & Kuota</button>
+                        <button type="button" class="cat-tab-btn" onclick="switchOtherCategory('nokos', this)">📲 Nokos Virtual (270+ Negara)</button>
+                        <button type="button" class="cat-tab-btn" onclick="switchOtherCategory('game', this)">🎮 Topup All Game</button>
+                        <button type="button" class="cat-tab-btn" onclick="switchOtherCategory('smm', this)">📣 Suntik Social Media</button>
+                        <button type="button" class="cat-tab-btn" onclick="switchOtherCategory('apps', this)">👑 Apps Premium</button>
+                    </div>
+
+                    <!-- 1. PANEL PTERO (1GB - 10GB + UNLI + RESELLER + ADMIN + OWNER) -->
+                    <div class="other-cat-panel active" id="cat-ptero">
+                        <h3 style="margin-bottom: 12px;">🖥️ Panel Pterodactyl (1GB – 10GB, Unli, Reseller, Admin & Owner)</h3>
+                        <div class="product-grid" style="margin-bottom: 0;" id="pteroGrid"></div>
+                    </div>
+
+                    <!-- 2. MURID UNBAN, JASA UNBAN, SEWA BOT, JASA BIKIN WEBSITE, DOMAIN -->
+                    <div class="other-cat-panel" id="cat-unban_bot_web">
+                        <h3 style="margin-bottom: 12px;">🔓 Murid Unban, Jasa Unban, Sewa Bot, Jasa Bikin Website & Domain</h3>
+                        <div class="product-grid" style="margin-bottom: 0;" id="unbanBotWebGrid"></div>
+                    </div>
+
+                    <!-- 3. PLN, PULSA & KUOTA -->
+                    <div class="other-cat-panel" id="cat-ppob">
+                        <h3 style="margin-bottom: 12px;">⚡ Token/Tagihan PLN, Pulsa All Operator & Paket Kuota</h3>
+                        <div class="product-grid" style="margin-bottom: 0;" id="ppobGrid"></div>
+                    </div>
+
+                    <!-- 4. NOKOS VIRTUAL (PLATFORM OTP + 270+ NEGARA + OPERATOR + HARGA 8.000 - 70.000) -->
+                    <div class="other-cat-panel" id="cat-nokos">
+                        <h3 style="margin-bottom: 10px;">📲 Nokos Virtual (Nomor Kosong OTP — 270+ Negara & Operator)</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
+                            Pilih <strong>Platform OTP</strong>, cari <strong>Negara</strong> (270+ negara/wilayah), lihat <strong>Operator</strong> masing-masing negara, dan pilih variasi harga <strong>Rp 8.000</strong> hingga <strong>Rp 70.000</strong>.
+                        </p>
+                        <div class="nokos-box">
+                            <div class="nokos-controls">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>Platform OTP</label>
+                                    <select id="nokosPlatformSelect" onchange="renderNokosTable()">
+                                        <option value="WhatsApp">WhatsApp OTP</option>
+                                        <option value="Telegram">Telegram OTP</option>
+                                        <option value="Instagram">Instagram OTP</option>
+                                        <option value="TikTok">TikTok OTP</option>
+                                        <option value="Google / Gmail">Google / Gmail OTP</option>
+                                        <option value="Discord">Discord OTP</option>
+                                        <option value="Facebook">Facebook OTP</option>
+                                        <option value="Twitter / X">Twitter / X OTP</option>
+                                        <option value="Shopee">Shopee OTP</option>
+                                        <option value="Dana / E-Wallet">Dana / E-Wallet OTP</option>
+                                        <option value="Netflix / Streaming">Netflix / Streaming OTP</option>
+                                        <option value="All Platform OTP">All Platform OTP</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>Cari Negara / Operator / Kode</label>
+                                    <input type="text" id="nokosSearchInput" onkeyup="renderNokosTable()" placeholder="Contoh: Indonesia, Telkomsel, USA, +62...">
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>Filter Rentang Harga (Rp 8.000 – Rp 70.000)</label>
+                                    <select id="nokosPriceFilter" onchange="renderNokosTable()">
+                                        <option value="all">Semua Harga (Rp 8.000 – Rp 70.000)</option>
+                                        <option value="cheap">Hemat (Rp 8.000 – Rp 18.000)</option>
+                                        <option value="mid">Menengah (Rp 19.000 – Rp 40.000)</option>
+                                        <option value="high">Prioritas / VVIP (Rp 41.000 – Rp 70.000)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="font-size: 0.84rem; color: #c4b5fd; font-weight: 700; margin-bottom: 8px;" id="nokosCountInfo">
+                                Menampilkan negara & operator...
+                            </div>
+
+                            <div class="nokos-table-wrap">
+                                <table class="nokos-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Negara (Dial Code)</th>
+                                            <th>Platform OTP</th>
+                                            <th>Operator</th>
+                                            <th>Harga</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="nokosTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. TOPUP ALL GAME -->
+                    <div class="other-cat-panel" id="cat-game">
+                        <h3 style="margin-bottom: 12px;">🎮 Topup All Game (MLBB, Free Fire, PUBG, Genshin, Valorant, Roblox & Lainnya)</h3>
+                        <div class="product-grid" style="margin-bottom: 0;" id="gameTopupGrid"></div>
+                    </div>
+
+                    <!-- 6. SUNTIK SOCIAL MEDIA (MULTI PLATFORM, PELAYANAN & QUALITY + HARGA) -->
+                    <div class="other-cat-panel" id="cat-smm">
+                        <h3 style="margin-bottom: 10px;">📣 Suntik Social Media (SMM Panel — Multi Platform, Pelayanan & Quality)</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
+                            Tersedia untuk <strong>Instagram, Telegram, YouTube, Facebook, Twitter (X), Discord, WhatsApp, TikTok</strong> & platform lainnya dengan layanan <strong>Followers, Share, Like, Simpan, Comment, View, View Live</strong> serta pilihan <strong>Quality</strong> yang menentukan harga.
+                        </p>
+                        <div class="smm-box">
+                            <div class="smm-grid">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>Platform Social Media</label>
+                                    <select id="smmPlatform" onchange="updateSmmPreview()">
+                                        <option value="Instagram">Instagram</option>
+                                        <option value="Telegram">Telegram</option>
+                                        <option value="YouTube">YouTube</option>
+                                        <option value="Facebook">Facebook</option>
+                                        <option value="Twitter (X)">Twitter (X)</option>
+                                        <option value="Discord">Discord</option>
+                                        <option value="WhatsApp">WhatsApp</option>
+                                        <option value="TikTok">TikTok</option>
+                                        <option value="Threads">Threads</option>
+                                        <option value="LinkedIn">LinkedIn</option>
+                                        <option value="Twitch">Twitch</option>
+                                        <option value="Spotify">Spotify</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>Jenis Pelayanan</label>
+                                    <select id="smmService" onchange="updateSmmPreview()">
+                                        <option value="Followers">Followers</option>
+                                        <option value="Like">Like</option>
+                                        <option value="View">View</option>
+                                        <option value="View Live">View Live</option>
+                                        <option value="Share">Share</option>
+                                        <option value="Simpan (Save)">Simpan (Save)</option>
+                                        <option value="Comment">Comment</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>Kualitas (Quality)</label>
+                                    <select id="smmQuality" onchange="updateSmmPreview()">
+                                        <option value="Economy / Bot (Non-Garansi)">Economy / Bot (Non-Garansi) — Murah</option>
+                                        <option value="Standard HQ (Speed Cepat)">Standard HQ (Speed Cepat) — Menengah</option>
+                                        <option value="Real / Aktif (Low Drop)">Real / Aktif (Low Drop) — Berkualitas</option>
+                                        <option value="VIP / Refill 30 Hari (Anti-Drop)">VIP / Refill 30 Hari (Anti-Drop) — Premium</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>Paket Jumlah</label>
+                                    <select id="smmQtyMultiplier" onchange="updateSmmPreview()">
+                                        <option value="1">Paket Dasar (100 / 30m Live)</option>
+                                        <option value="2.5">Paket Sedang (250 / 60m Live)</option>
+                                        <option value="5">Paket Besar (500 / 120m Live)</option>
+                                        <option value="10">Paket Pro (1.000 / 240m Live)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="smm-result-card">
+                                <div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Konfigurasi Layanan Terpilih:</div>
+                                    <strong id="smmSummaryTitle" style="font-size: 1.05rem; color: #ffffff;">Instagram • Followers • Economy / Bot</strong>
+                                    <div id="smmSummaryDesc" style="font-size: 0.84rem; color: var(--text-muted); margin-top: 3px;">Estimasi proses cepat & harga sesuai kualitas.</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div id="smmPriceDisplay" style="font-size: 1.45rem; font-weight: 800; color: #f472b6; margin-bottom: 6px;">Rp 12.000</div>
+                                    <button type="button" class="btn-approve" onclick="orderSelectedSmm()">Order Suntik Sosmed</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. APPS PREMIUM -->
+                    <div class="other-cat-panel" id="cat-apps">
+                        <h3 style="margin-bottom: 12px;">👑 Apps Premium (CapCut, Netflix, Spotify, Canva & Lainnya)</h3>
+                        <div class="product-grid" style="margin-bottom: 0;" id="appsPremiumGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 1: FORM PEMESANAN PRODUK -->
+        <div class="modal" id="orderModal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('orderModal')">&times;</span>
+                <h3 style="margin-bottom: 15px;">Form Pemesanan Cepat</h3>
+                <div style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.9rem; color: #a7f3d0;">Saldo Anda Saat Ini:</span>
+                    <strong id="orderModalSaldo" style="color: #6ee7b7; font-size: 1.05rem;">Rp 0</strong>
+                </div>
+                <div class="form-group">
+                    <label>Produk / Layanan Pilihan</label>
+                    <input type="text" id="modalProductName" readonly style="background: #120d26; font-weight: bold;">
+                </div>
+                <div class="form-group">
+                    <label id="modalQtyLabel">Jumlah Akun (Minimal 1)</label>
+                    <input type="number" id="modalQty" value="10" min="1" onchange="updateTotal()" onkeyup="updateTotal()">
+                </div>
+                <div class="form-group">
+                    <label>Metode Pembayaran</label>
+                    <select id="modalPayment" onchange="updateOrderSubmitLabel()">
+                        <option value="Saldo Akun">Saldo Akun (Potong Saldo Lalu Konfirmasi WA Owner)</option>
+                        <option value="QRIS (All E-Wallet & M-Banking)">QRIS (Konfirmasi via WhatsApp)</option>
+                        <option value="Transfer Bank BCA">Transfer Bank BCA (Konfirmasi via WhatsApp)</option>
+                        <option value="DANA / GoPay">DANA / GoPay (Konfirmasi via WhatsApp)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Total Pembayaran</label>
+                    <div id="modalTotal" style="font-size: 1.4rem; font-weight: 800; color: #f472b6;">Rp 85.000</div>
+                </div>
+                <button type="button" class="btn-order btn-ready" id="btnSubmitOrder" onclick="processOrder()">Beli Sekarang (Potong Saldo) ⚡</button>
+            </div>
+        </div>
+
+        <!-- MODAL 2: PROFIL AKUN -->
+        <div class="modal" id="profilModal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('profilModal')">&times;</span>
+                <h3 style="margin-bottom: 15px;">👤 Profil Pelanggan</h3>
+                <div style="background: rgba(96, 165, 250, 0.14); border: 1px solid rgba(96, 165, 250, 0.35); padding: 12px; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Sisa Saldo Aktif:</span>
+                    <strong id="profilSaldoText" style="color: #93c5fd; font-size: 1.2rem;">Rp 0</strong>
+                </div>
+                <div class="form-group">
+                    <label>Nama Lengkap / Username</label>
+                    <input type="text" id="profilNama" placeholder="Masukkan nama Anda">
+                </div>
+                <div class="form-group">
+                    <label>Alamat Email Akun</label>
+                    <input type="email" id="profilEmail" readonly style="background: #120d26;">
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp Aktif</label>
+                    <input type="tel" id="profilWA" placeholder="0812xxxxxxxx">
+                </div>
+                <button type="button" class="btn-order btn-ready" onclick="saveProfile()">Simpan Perubahan Profil</button>
+            </div>
+        </div>
+
+        <!-- MODAL 3: DEPOSIT SALDO -->
+        <div class="modal" id="depositModal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('depositModal')">&times;</span>
+                <h3 style="margin-bottom: 10px;">💳 Isi Saldo Deposit</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Pilih nominal & pembayaran, lalu Anda akan langsung diarahkan ke WhatsApp Owner dengan format deposit.</p>
+                
+                <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px;">Pilih Nominal Cepat:</label>
+                <div class="nominal-grid">
+                    <button type="button" class="nominal-btn" onclick="setDepositNominal(25000)">Rp 25.000</button>
+                    <button type="button" class="nominal-btn" onclick="setDepositNominal(50000)">Rp 50.000</button>
+                    <button type="button" class="nominal-btn" onclick="setDepositNominal(100000)">Rp 100.000</button>
+                    <button type="button" class="nominal-btn" onclick="setDepositNominal(250000)">Rp 250.000</button>
+                    <button type="button" class="nominal-btn" onclick="setDepositNominal(500000)">Rp 500.000</button>
+                    <button type="button" class="nominal-btn" onclick="setDepositNominal(1000000)">Rp 1.000.000</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Atau Masukkan Nominal Deposit (Rp)</label>
+                    <input type="number" id="depositAmount" value="50000" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Metode Pembayaran Deposit</label>
+                    <select id="depositMethod">
+                        <option value="QRIS">QRIS</option>
+                        <option value="Transfer Bank BCA">Transfer Bank BCA</option>
+                        <option value="Transfer Bank Mandiri">Transfer Bank Mandiri</option>
+                        <option value="DANA">DANA</option>
+                        <option value="GoPay">GoPay</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-order btn-ready" onclick="submitDeposit()">Lanjut ke WhatsApp Owner (Deposit) 📲</button>
+            </div>
+        </div>
+
+        <!-- MODAL 4: RIWAYAT TRANSAKSI -->
+        <div class="modal" id="riwayatModal">
+            <div class="modal-content" style="max-width: 620px;">
+                <span class="close-modal" onclick="closeModal('riwayatModal')">&times;</span>
+                <h3 style="margin-bottom: 10px;">📜 Riwayat Transaksi Anda</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Catatan pengajuan deposit dan order produk tersimpan di Firebase.</p>
+                <div style="overflow-x: auto;">
+                    <table class="trx-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Keterangan</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trxTableBody">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 5: BANTUAN & KONTAK OWNER (WHATSAPP, TIKTOK, INSTAGRAM, GMAIL) -->
+        <div class="modal" id="bantuanModal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('bantuanModal')">&times;</span>
+                <h3 style="margin-bottom: 10px;">🎧 Bantuan</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">
+                    Hubungi langsung kanal resmi Owner melalui WhatsApp, TikTok, Instagram, maupun Gmail di bawah ini:
+                </p>
+
+                <!-- 1. WhatsApp Owner -->
+                <div class="contact-card">
+                    <div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">WhatsApp Resmi Owner (Fast Respon)</div>
+                        <strong style="font-size: 1.02rem; color: #ffffff;">+62 896-0266-8484</strong>
+                    </div>
+                    <a href="https://wa.me/6289602668484?text=Halo%20Owner%20GMAIL%20STORE%20ID,%20saya%20butuh%20bantuan%20terkait%20layanan." target="_blank" rel="noopener noreferrer" class="contact-btn" style="background: #25d366;">Chat WhatsApp</a>
+                </div>
+
+                <!-- 2. TikTok Owner -->
+                <div class="contact-card">
+                    <div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">TikTok Resmi Owner</div>
+                        <strong style="font-size: 1.02rem; color: #ffffff;">@maulzcy.pusat.layanan.digital</strong>
+                    </div>
+                    <a href="https://www.tiktok.com/@maulzcy.pusat.digital" target="_blank" rel="noopener noreferrer" class="contact-btn" style="background: linear-gradient(135deg, #111827, #ec4899);">Buka TikTok</a>
+                </div>
+
+                <!-- 3. Instagram Owner -->
+                <div class="contact-card">
+                    <div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Instagram Resmi Owner</div>
+                        <strong style="font-size: 1.02rem; color: #ffffff;">@maulzcy.pusat.layanan.digital</strong>
+                    </div>
+                    <a href="https://www.instagram.com/gmailstore.id/" target="_blank" rel="noopener noreferrer" class="contact-btn" style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);">Buka Instagram</a>
+                </div>
+
+                <!-- 4. Gmail Owner -->
+                <div class="contact-card">
+                    <div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Gmail Resmi Owner</div>
+                        <strong style="font-size: 1.0rem; color: #ffffff;">maulanasidik97011@gmail.com</strong>
+                    </div>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maulanasidik97011@gmail.com&su=Bantuan%20Pelanggan%20GMAIL%20STORE%20ID" target="_blank" rel="noopener noreferrer" class="contact-btn" style="background: #ea4335;">Buka Gmail</a>
+                </div>
+
+                <div style="background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35); padding: 12px; border-radius: 8px; font-size: 0.85rem; color: #fde68a;">
+                    <strong>Jam Operasional Admin:</strong><br>
+                    Senin - Minggu: 07.00 - 23.30 WIB (Pembelian pakai Saldo di website tetap bisa dilakukan 24/7).
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 6: ORDER BERHASIL -> AMBIL DATA / KONFIRMASI KE WA OWNER -->
+        <div class="modal" id="deliveredModal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('deliveredModal')">&times;</span>
+                <h3 style="margin-bottom: 10px; color: #6ee7b7;">✅ Order Berhasil (Saldo Terpotong)</h3>
+                <div class="claim-wa-box" id="claimOrderSummary"></div>
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
+                    Untuk mengambil data produk / mempercepat proses pesanan Anda, klik tombol di bawah agar langsung diarahkan ke WhatsApp Owner dengan detail order dan akun Gmail terdaftar Anda.
+                </p>
+                <button type="button" class="btn-order btn-ready" onclick="openClaimGmailWhatsApp()">📲 Ambil Data / Konfirmasi ke WhatsApp Owner</button>
+            </div>
+        </div>
+
+        <!-- MODAL 7: KELOLA SALDO & DEPOSIT USER (KHUSUS ADMIN) -->
+        <div class="modal" id="adminDepositModal">
+            <div class="modal-content" style="max-width: 660px;">
+                <span class="close-modal" onclick="closeModal('adminDepositModal')">&times;</span>
+                <h3 style="margin-bottom: 8px;">🛡️ Kelola Saldo & Deposit User (Admin)</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+                    Tambah atau hapus saldo user, serta Terima atau Tolak pengajuan deposit user.
+                </p>
+                <div class="admin-saldo-box">
+                    <h3></h3>
+                    <div class="admin-saldo-controls">
+                        <select id="adminTargetUserSelectModal" onchange="syncAdminUserSelectionFromModal()">
+                            <option value=""></option>
+                        </select>
+                        <input type="number" id="adminSaldoAmountInputModal" placeholder="Nominal (Rp)" min="1" value="10000">
+                        <div class="admin-saldo-btns">
+                            <button type="button" class="btn-approve" onclick="adminAdjustSaldo('add', true)"></button>
+                            <button type="button" class="btn-reject" onclick="adminAdjustSaldo('remove', true)"></button>
+                        </div>
+                    </div>
+                    <div id="adminSelectedUserSaldoInfoModal" style="margin-top: 8px; font-size: 0.85rem; color: var(--text-muted);">
+                        Pilih akun user untuk melihat saldo saat ini.
+                    </div>
+                </div>
+                <div id="adminDepositListModal"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 PUSAT LAYANAN MAULZCY - Pusat Penyedia Akun Gmail & Produk Digital Terpercaya.</p>
+            <p style="margin-top: 5px; font-size: 0.8rem;">Disclaimer: Gunakan akun dan layanan secara bijak serta patuhi ketentuan platform terkait.</p>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FIREBASE SDK & LOGIKA APLIKASI + KATALOG PRODUK LAINNYA    -->
+    <!-- ========================================================= -->
+    <script type="module">
+        // ==========================================
+        // KONFIGURASI FIREBASE, ADMIN & OWNER
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAt5siRMCxnlWdO-tZu-LRxGSoY6Z95Yw8",
+            authDomain: "tokomaulz-eb686.firebaseapp.com",
+            databaseURL: "https://tokomaulz-eb686-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "tokomaulz-eb686",
+            storageBucket: "tokomaulz-eb686.firebasestorage.app",
+            messagingSenderId: "656561561797",
+            appId: "1:656561561797:web:8ed024d028b672b7c410ac"
+        };
+
+        const ADMIN_EMAILS = [
+            "maulzpusat@admin.com",
+            "maulanasidik97011@gmail.com"
+        ].map(e => e.toLowerCase());
+
+        const OWNER_WA = "6289602668484";
+
+        let auth = null;
+        let db = null;
+        let fbAuthMod = null;
+        let fbDbMod = null;
+        let isFirebaseConfigured = false;
+
+        try {
+            if (!firebaseConfig.apiKey.startsWith("GANTI_")) {
+                const [{ initializeApp }, authMod, dbMod] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+                    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
+                ]);
+                fbAuthMod = authMod;
+                fbDbMod = dbMod;
+                const app = initializeApp(firebaseConfig);
+                auth = fbAuthMod.getAuth(app);
+                db = fbDbMod.getDatabase(app);
+                isFirebaseConfigured = true;
+            }
+        } catch (e) {
+            isFirebaseConfigured = false;
+        }
+
+        function encodeSafeId(emailStr) {
+            return "user_" + btoa(encodeURIComponent((emailStr || "").toLowerCase().trim())).replace(/[^a-zA-Z0-9]/g, "");
+        }
+
+        function redirectWhatsAppDirect(messageText) {
+            const url = `https://wa.me/${OWNER_WA}?text=${encodeURIComponent(messageText)}`;
+            const openedWin = window.open(url, "_blank", "noopener,noreferrer");
+            if (!openedWin) {
+                window.location.href = url;
+            }
+        }
+
+        // ==========================================
+        // FITUR TOTAL USER, TOTAL TRANSAKSI & RATE
+        // - User: +2 setiap 1 jam, maksimal 352
+        // - Transaksi: +1 setiap 2 jam, maksimal 254
+        // - Rate: minimal 8,5 sampai 10 (default 9,7)
+        // ==========================================
+        const MAX_TOTAL_USER = 575;
+        const MAX_TOTAL_TRANSAKSI = 457;
+        const MIN_RATE = 8.5;
+        const MAX_RATE = 10.0;
+        const BASE_RATE = 9.7;
+        const ONE_HOUR_MS = 3600 * 1000;
+        const TWO_HOURS_MS = 7200 * 1000;
+
+        function clampRate(val) {
+            const num = Number(val);
+            if (Number.isNaN(num)) return BASE_RATE;
+            return Math.min(MAX_RATE, Math.max(MIN_RATE, Number(num.toFixed(1))));
+        }
+
+        function loadStoreMetrics() {
+            const now = Date.now();
+            const saved = JSON.parse(localStorage.getItem("gmailStore_metrics_v1") || "null");
+
+            if (!saved) {
+                const initial = {
+                    totalUser: MAX_TOTAL_USER,
+                    totalTransaksi: MAX_TOTAL_TRANSAKSI,
+                    rate: BASE_RATE,
+                    lastUserTick: now,
+                    lastTrxTick: now
+                };
+                localStorage.setItem("gmailStore_metrics_v1", JSON.stringify(initial));
+                return initial;
+            }
+
+            let totalUser = Math.min(MAX_TOTAL_USER, Math.max(0, Number(saved.totalUser ?? MAX_TOTAL_USER)));
+            let totalTransaksi = Math.min(MAX_TOTAL_TRANSAKSI, Math.max(0, Number(saved.totalTransaksi ?? MAX_TOTAL_TRANSAKSI)));
+            let rate = clampRate(saved.rate ?? BASE_RATE);
+            let lastUserTick = Number(saved.lastUserTick) || now;
+            let lastTrxTick = Number(saved.lastTrxTick) || now;
+
+            const elapsedHours = Math.floor((now - lastUserTick) / ONE_HOUR_MS);
+            if (elapsedHours > 0) {
+                totalUser = Math.min(MAX_TOTAL_USER, totalUser + elapsedHours * 2);
+                lastUserTick = lastUserTick + elapsedHours * ONE_HOUR_MS;
+            }
+
+            const elapsedTwoHours = Math.floor((now - lastTrxTick) / TWO_HOURS_MS);
+            if (elapsedTwoHours > 0) {
+                totalTransaksi = Math.min(MAX_TOTAL_TRANSAKSI, totalTransaksi + elapsedTwoHours * 1);
+                lastTrxTick = lastTrxTick + elapsedTwoHours * TWO_HOURS_MS;
+            }
+
+            const updated = { totalUser, totalTransaksi, rate, lastUserTick, lastTrxTick };
+            localStorage.setItem("gmailStore_metrics_v1", JSON.stringify(updated));
+            return updated;
+        }
+
+        function renderStoreMetrics() {
+            const m = loadStoreMetrics();
+            const userEl = document.getElementById("statTotalUser");
+            const trxEl = document.getElementById("statTotalTransaksi");
+            const rateEl = document.getElementById("statTotalRate");
+
+            if (userEl) userEl.innerText = Number(m.totalUser).toLocaleString("id-ID");
+            if (trxEl) trxEl.innerText = Number(m.totalTransaksi).toLocaleString("id-ID");
+            if (rateEl) rateEl.innerText = `${clampRate(m.rate).toFixed(1).replace(".", ",")} / 10 ⭐`;
+        }
+
+        renderStoreMetrics();
+        setInterval(renderStoreMetrics, 30000);
+
+        // ==========================================
+        // STOK READY OTOMATIS NAIK & TURUN (30 - 545)
+        // Berubah otomatis setiap 5 menit (5-10 menit)
+        // ==========================================
+        const MIN_READY_STOCK = 30;
+        const MAX_READY_STOCK = 545;
+        const STOCK_CYCLE_MS = 5 * 60 * 1000; // 5 menit
+
+        const defaultStockSeed = {
+            gmail_fresh: 420,
+            gmail_pva: 185,
+            gmail_aged: 70,
+            gmail_yt: 82
+        };
+
+        function randomStockInRange() {
+            return Math.floor(Math.random() * (MAX_READY_STOCK - MIN_READY_STOCK + 1)) + MIN_READY_STOCK;
+        }
+
+        function stepStockUpOrDown(currentVal) {
+            const delta = Math.floor(Math.random() * 28) + 5; // naik/turun 5 s/d 32
+            const goUp = Math.random() >= 0.45;
+            let nextVal = goUp ? currentVal + delta : currentVal - delta;
+            if (nextVal > MAX_READY_STOCK) nextVal = currentVal - delta;
+            if (nextVal < MIN_READY_STOCK) nextVal = currentVal + delta;
+            return Math.min(MAX_READY_STOCK, Math.max(MIN_READY_STOCK, nextVal));
+        }
+
+        function syncReadyStocks() {
+            const now = Date.now();
+            let state = JSON.parse(localStorage.getItem("gmailStore_ready_stock_v1") || "null");
+
+            if (!state || !state.values || !state.lastTick) {
+                const values = {};
+                Object.keys(defaultStockSeed).forEach(key => {
+                    const seedVal = defaultStockSeed[key];
+                    values[key] = Math.min(MAX_READY_STOCK, Math.max(MIN_READY_STOCK, seedVal));
+                });
+                state = {
+                    values,
+                    lastTick: now
+                };
+                localStorage.setItem("gmailStore_ready_stock_v1", JSON.stringify(state));
+            } else {
+                const elapsedCycles = Math.floor((now - Number(state.lastTick)) / STOCK_CYCLE_MS);
+                if (elapsedCycles > 0) {
+                    const stepsToRun = Math.min(elapsedCycles, 12);
+                    Object.keys(state.values).forEach(key => {
+                        let val = Number(state.values[key]);
+                        if (Number.isNaN(val) || val < MIN_READY_STOCK || val > MAX_READY_STOCK) {
+                            val = randomStockInRange();
+                        }
+                        for (let s = 0; s < stepsToRun; s++) {
+                            val = stepStockUpOrDown(val);
+                        }
+                        state.values[key] = val;
+                    });
+                    state.lastTick = Number(state.lastTick) + elapsedCycles * STOCK_CYCLE_MS;
+                    localStorage.setItem("gmailStore_ready_stock_v1", JSON.stringify(state));
+                }
+            }
+
+            document.querySelectorAll("#productGrid .card[data-stock='ready']").forEach(card => {
+                const key = card.getAttribute("data-stock-key");
+                if (!key) return;
+                if (!(key in state.values)) {
+                    state.values[key] = randomStockInRange();
+                    localStorage.setItem("gmailStore_ready_stock_v1", JSON.stringify(state));
+                }
+                const stockNum = Math.min(MAX_READY_STOCK, Math.max(MIN_READY_STOCK, Number(state.values[key])));
+                const badge = card.querySelector(".stock-badge");
+                if (badge) {
+                    badge.innerText = `● STOK READY (${stockNum})`;
+                }
+            });
+        }
+
+        syncReadyStocks();
+        setInterval(syncReadyStocks, 15000);
+
+        // State pengguna aktif
+        let currentUid = null;
+        let isAdmin = false;
+        let preferredAdminTargetUid = null;
+        let unsubscribeUserDb = null;
+        let unsubscribeDepositsDb = null;
+        let unsubscribeAllUsersDb = null;
+        let depositRequests = [];
+        let allUsersList = [];
+        let lastCompletedOrder = null;
+
+        let userData = {
+            nama: "Pelanggan Tamu",
+            email: "",
+            wa: "",
+            role: "user",
+            saldo: 0,
+            riwayat: []
+        };
+
+        function computeIsAdmin(emailStr, dbRole) {
+            const normalizedEmail = (emailStr || "").toLowerCase().trim();
+            return ADMIN_EMAILS.includes(normalizedEmail) || dbRole === "admin";
+        }
+
+        function showAuthError(msg) {
+            const el = document.getElementById("authError");
+            el.innerText = msg;
+            el.style.display = "block";
+        }
+
+        function clearAuthError() {
+            const el = document.getElementById("authError");
+            el.innerText = "";
+            el.style.display = "none";
+        }
+
+        window.switchAuthTab = function(tab) {
+            clearAuthError();
+            const isLogin = tab === "login";
+            document.getElementById("tabLogin").classList.toggle("active", isLogin);
+            document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+            document.getElementById("loginForm").style.display = isLogin ? "block" : "none";
+            document.getElementById("registerForm").style.display = isLogin ? "none" : "block";
+        };
+
+        function enterStoreUI() {
+            document.getElementById("authGate").style.display = "none";
+            document.getElementById("storeApp").style.display = "block";
+            renderStoreMetrics();
+            syncReadyStocks();
+            syncUserUI();
+        }
+
+        function enterAuthGateUI() {
+            document.getElementById("storeApp").style.display = "none";
+            document.getElementById("authGate").style.display = "flex";
+        }
+
+        // ==========================================
+        // DAFTAR USER UNTUK ADMIN (TAMBAH / HAPUS SALDO)
+        // ==========================================
+        function readAllLocalUsers() {
+            const users = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith("gmailStore_local_")) {
+                    const uid = key.replace("gmailStore_local_", "");
+                    const parsed = JSON.parse(localStorage.getItem(key) || "null");
+                    if (parsed) {
+                        users.push({ uid, ...parsed });
+                    }
+                }
+            }
+            return users;
+        }
+
+        function attachAdminUsersListener() {
+            if (unsubscribeAllUsersDb) {
+                unsubscribeAllUsersDb();
+                unsubscribeAllUsersDb = null;
+            }
+
+            if (!isAdmin) {
+                allUsersList = [];
+                renderAdminUsersSelect();
+                return;
+            }
+
+            if (isFirebaseConfigured && db && fbDbMod) {
+                const usersRef = fbDbMod.ref(db, "users");
+                unsubscribeAllUsersDb = fbDbMod.onValue(usersRef, (snapshot) => {
+                    const list = [];
+                    if (snapshot.exists()) {
+                        snapshot.forEach(child => {
+                            list.push({ uid: child.key, ...child.val() });
+                        });
+                    }
+                    allUsersList = list;
+                    renderAdminUsersSelect();
+                });
+            } else {
+                allUsersList = readAllLocalUsers();
+                renderAdminUsersSelect();
+            }
+        }
+
+        window.renderAdminUsersSelect = function() {
+            const selInline = document.getElementById("adminTargetUserSelect");
+            const selModal = document.getElementById("adminTargetUserSelectModal");
+            if (!selInline || !selModal) return;
+
+            const optionsHtml = `<option value="">-- Pilih Akun User --</option>` + allUsersList.map(u => {
+                const saldoVal = Number(u.saldo) || 0;
+                return `<option value="${u.uid}">${u.nama || "User"} (${u.email || "-"}) - Saldo: Rp ${saldoVal.toLocaleString("id-ID")}</option>`;
+            }).join("");
+
+            selInline.innerHTML = optionsHtml;
+            selModal.innerHTML = optionsHtml;
+
+            const targetToSelect =
+                (preferredAdminTargetUid && allUsersList.some(u => u.uid === preferredAdminTargetUid) && preferredAdminTargetUid) ||
+                (selInline.value && allUsersList.some(u => u.uid === selInline.value) && selInline.value) ||
+                (allUsersList.length > 0 ? allUsersList[0].uid : "");
+
+            if (targetToSelect) {
+                selInline.value = targetToSelect;
+                selModal.value = targetToSelect;
+            }
+            window.renderAdminSaldoPreview();
+        };
+
+        window.syncAdminUserSelectionFromModal = function() {
+            const selModal = document.getElementById("adminTargetUserSelectModal");
+            const selInline = document.getElementById("adminTargetUserSelect");
+            if (selModal && selInline) {
+                selInline.value = selModal.value;
+                preferredAdminTargetUid = selModal.value || null;
+            }
+            window.renderAdminSaldoPreview();
+        };
+
+        window.renderAdminSaldoPreview = function() {
+            const selInline = document.getElementById("adminTargetUserSelect");
+            const infoEl = document.getElementById("adminSelectedUserSaldoInfo");
+            const infoModalEl = document.getElementById("adminSelectedUserSaldoInfoModal");
+            if (!selInline || !infoEl) return;
+
+            const uid = selInline.value;
+            preferredAdminTargetUid = uid || null;
+            const targetUser = allUsersList.find(u => u.uid === uid);
+            if (!targetUser) {
+                const msg = "Pilih akun user untuk melihat saldo saat ini.";
+                infoEl.innerText = msg;
+                if (infoModalEl) infoModalEl.innerText = msg;
+                return;
+            }
+            const saldoNow = Number(targetUser.saldo) || 0;
+            const htmlMsg = `Akun: <strong>${targetUser.nama || "User"}</strong> (${targetUser.email || "-"}) • Saldo Saat Ini: <strong style="color:#6ee7b7;">Rp ${saldoNow.toLocaleString("id-ID")}</strong>`;
+            infoEl.innerHTML = htmlMsg;
+            if (infoModalEl) infoModalEl.innerHTML = htmlMsg;
+        };
+
+        window.adminAdjustSaldo = async function(mode, fromModal = false) {
+            if (!isAdmin) {
+                alert("Akses ditolak: Fitur tambah/hapus saldo hanya tersedia untuk akun Admin.");
+                return;
+            }
+
+            const uid = fromModal
+                ? document.getElementById("adminTargetUserSelectModal").value
+                : document.getElementById("adminTargetUserSelect").value;
+            const amount = parseInt(fromModal
+                ? document.getElementById("adminSaldoAmountInputModal").value
+                : document.getElementById("adminSaldoAmountInput").value, 10) || 0;
+
+            if (!uid) {
+                alert("Silakan pilih akun user terlebih dahulu.");
+                return;
+            }
+            if (amount <= 0) {
+                alert("Nominal saldo harus lebih dari 0.");
+                return;
+            }
+
+            const isAdd = mode === "add";
+            const amountText = "Rp " + amount.toLocaleString("id-ID");
+            const tgl = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+
+            if (isFirebaseConfigured && db && fbDbMod) {
+                const targetUserRef = fbDbMod.ref(db, `users/${uid}`);
+                const snap = await fbDbMod.get(targetUserRef);
+                if (!snap.exists()) {
+                    alert("Akun user tidak ditemukan di database.");
+                    return;
+                }
+                const uVal = snap.val();
+                const currentSaldo = Number(uVal.saldo) || 0;
+                const nextSaldo = isAdd ? currentSaldo + amount : Math.max(0, currentSaldo - amount);
+                const actualDelta = isAdd ? amount : (currentSaldo - nextSaldo);
+
+                const updatedRiwayat = Array.isArray(uVal.riwayat) ? [...uVal.riwayat] : [];
+                updatedRiwayat.unshift({
+                    id: "adm_" + Date.now(),
+                    tanggal: tgl,
+                    keterangan: isAdd ? "Penambahan Saldo oleh Admin" : "Pengurangan/Hapus Saldo oleh Admin",
+                    total: (isAdd ? "+" : "-") + "Rp " + actualDelta.toLocaleString("id-ID"),
+                    status: "Selesai"
+                });
+
+                await fbDbMod.update(targetUserRef, {
+                    saldo: nextSaldo,
+                    riwayat: updatedRiwayat
+                });
+
+                alert(isAdd
+                    ? `Saldo ${uVal.nama || uVal.email} ditambah ${amountText}. Saldo baru: Rp ${nextSaldo.toLocaleString("id-ID")}`
+                    : `Saldo ${uVal.nama || uVal.email} dihapus sebesar Rp ${actualDelta.toLocaleString("id-ID")}. Saldo baru: Rp ${nextSaldo.toLocaleString("id-ID")}`
+                );
+            } else {
+                const localKey = `gmailStore_local_${uid}`;
+                const uVal = JSON.parse(localStorage.getItem(localKey) || "null");
+                if (!uVal) {
+                    alert("Akun user tidak ditemukan.");
+                    return;
+                }
+                const currentSaldo = Number(uVal.saldo) || 0;
+                const nextSaldo = isAdd ? currentSaldo + amount : Math.max(0, currentSaldo - amount);
+                const actualDelta = isAdd ? amount : (currentSaldo - nextSaldo);
+
+                uVal.saldo = nextSaldo;
+                uVal.riwayat = Array.isArray(uVal.riwayat) ? uVal.riwayat : [];
+                uVal.riwayat.unshift({
+                    id: "adm_" + Date.now(),
+                    tanggal: tgl,
+                    keterangan: isAdd ? "Penambahan Saldo oleh Admin" : "Pengurangan/Hapus Saldo oleh Admin",
+                    total: (isAdd ? "+" : "-") + "Rp " + actualDelta.toLocaleString("id-ID"),
+                    status: "Selesai"
+                });
+                localStorage.setItem(localKey, JSON.stringify(uVal));
+
+                if (uid === currentUid) {
+                    userData = uVal;
+                    window.syncUserUI();
+                }
+                allUsersList = readAllLocalUsers();
+                renderAdminUsersSelect();
+
+                alert(isAdd
+                    ? `Saldo ${uVal.nama || uVal.email} ditambah ${amountText}. Saldo baru: Rp ${nextSaldo.toLocaleString("id-ID")}`
+                    : `Saldo ${uVal.nama || uVal.email} dihapus sebesar Rp ${actualDelta.toLocaleString("id-ID")}. Saldo baru: Rp ${nextSaldo.toLocaleString("id-ID")}`
+                );
+            }
+        };
+
+        // ==========================================
+        // LISTENER PENGAJUAN DEPOSIT (HANYA AKTIF & TAMPIL UNTUK ADMIN)
+        // ==========================================
+        function readLocalDeposits() {
+            return JSON.parse(localStorage.getItem("gmailStore_deposit_requests") || "[]");
+        }
+
+        function writeLocalDeposits(list) {
+            localStorage.setItem("gmailStore_deposit_requests", JSON.stringify(list));
+        }
+
+        function attachAdminDepositsListener() {
+            if (unsubscribeDepositsDb) {
+                unsubscribeDepositsDb();
+                unsubscribeDepositsDb = null;
+            }
+
+            if (!isAdmin) {
+                depositRequests = [];
+                renderAdminDepositsUI();
+                return;
+            }
+
+            if (isFirebaseConfigured && db && fbDbMod) {
+                const depRef = fbDbMod.ref(db, "depositRequests");
+                unsubscribeDepositsDb = fbDbMod.onValue(depRef, (snapshot) => {
+                    const list = [];
+                    if (snapshot.exists()) {
+                        snapshot.forEach(child => {
+                            list.push({ id: child.key, ...child.val() });
+                        });
+                        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    }
+                    depositRequests = list;
+                    renderAdminDepositsUI();
+                });
+            } else {
+                depositRequests = readLocalDeposits().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAdminDepositsUI();
+            }
+        }
+
+        window.renderAdminDepositsUI = function() {
+            const panel = document.getElementById("adminDepositPanel");
+            const menuLi = document.getElementById("adminMenuLi");
+            const inlineContainer = document.getElementById("adminDepositListInline");
+            const modalContainer = document.getElementById("adminDepositListModal");
+
+            if (!isAdmin) {
+                panel.style.display = "none";
+                menuLi.style.display = "none";
+                if (inlineContainer) inlineContainer.innerHTML = "";
+                if (modalContainer) modalContainer.innerHTML = "";
+                return;
+            }
+
+            panel.style.display = "block";
+            menuLi.style.display = "block";
+
+            if (!depositRequests.length) {
+                const emptyHtml = `<div style="background:#110d24;padding:16px;border-radius:10px;border:1px dashed rgba(251, 191, 36, 0.45);color:#fde68a;font-size:0.9rem;">Belum ada pengajuan deposit dari user.</div>`;
+                inlineContainer.innerHTML = emptyHtml;
+                if (modalContainer) modalContainer.innerHTML = emptyHtml;
+                return;
+            }
+
+            const htmlCards = depositRequests.map(reqItem => {
+                const amountNum = Number(reqItem.amount) || 0;
+                const amountText = "Rp " + amountNum.toLocaleString("id-ID");
+                const isPending = reqItem.status === "Menunggu Konfirmasi";
+
+                let statusBadge = `<span class="status-pill status-pending">Menunggu Konfirmasi</span>`;
+                if (reqItem.status === "Diterima") {
+                    statusBadge = `<span class="status-pill status-sukses">Diterima</span>`;
+                } else if (reqItem.status === "Ditolak") {
+                    statusBadge = `<span class="status-pill status-ditolak">Ditolak</span>`;
+                }
+
+                const actionButtons = isPending
+                    ? `<div class="admin-action-group">
+                        <button type="button" class="btn-approve" onclick="decideDeposit('${reqItem.id}', 'accept')">✔ Terima</button>
+                        <button type="button" class="btn-reject" onclick="decideDeposit('${reqItem.id}', 'reject')">✖ Tolak</button>
+                       </div>`
+                    : `<div>${statusBadge}</div>`;
+
+                return `
+                    <div class="deposit-req-card">
+                        <div class="deposit-req-info">
+                            <strong>${reqItem.userName || "User"}</strong> <span style="font-size:0.82rem;color:#a5a3bd;">(${reqItem.userEmail || "-"})</span>
+                            <div class="deposit-req-meta">Pembayaran: ${reqItem.method || "-"} • Tanggal: ${reqItem.tanggal || "-"}</div>
+                            <div class="deposit-req-amount">Nominal: ${amountText}</div>
+                        </div>
+                        ${actionButtons}
+                    </div>
+                `;
+            }).join("");
+
+            inlineContainer.innerHTML = htmlCards;
+            if (modalContainer) modalContainer.innerHTML = htmlCards;
+        };
+
+        window.decideDeposit = async function(requestId, action) {
+            if (!isAdmin) {
+                alert("Akses ditolak: Fitur Terima/Tolak deposit hanya tersedia untuk akun Admin.");
+                return;
+            }
+
+            const target = depositRequests.find(d => d.id === requestId);
+            if (!target || target.status !== "Menunggu Konfirmasi") return;
+
+            const isAccept = action === "accept";
+            const newStatus = isAccept ? "Diterima" : "Ditolak";
+            const riwayatStatus = isAccept ? "Selesai" : "Ditolak";
+            const amountNum = Number(target.amount) || 0;
+            const amountFormatted = "Rp " + amountNum.toLocaleString("id-ID");
+
+            if (isFirebaseConfigured && db && fbDbMod) {
+                await fbDbMod.update(fbDbMod.ref(db, `depositRequests/${requestId}`), {
+                    status: newStatus,
+                    processedAt: Date.now()
+                });
+
+                if (target.userUid) {
+                    const targetUserRef = fbDbMod.ref(db, `users/${target.userUid}`);
+                    const snap = await fbDbMod.get(targetUserRef);
+                    if (snap.exists()) {
+                        const uVal = snap.val();
+                        const currentSaldo = Number(uVal.saldo) || 0;
+                        const updatedSaldo = isAccept ? currentSaldo + amountNum : currentSaldo;
+                        const updatedRiwayat = Array.isArray(uVal.riwayat) ? [...uVal.riwayat] : [];
+
+                        if (target.historyId) {
+                            const idx = updatedRiwayat.findIndex(r => r.id === target.historyId);
+                            if (idx !== -1) {
+                                updatedRiwayat[idx].status = riwayatStatus;
+                                updatedRiwayat[idx].total = isAccept ? "+" + amountFormatted : amountFormatted;
+                            }
+                        } else {
+                            updatedRiwayat.unshift({
+                                id: "dep_" + Date.now(),
+                                tanggal: target.tanggal || new Date().toLocaleDateString("id-ID"),
+                                keterangan: `Deposit (${target.method}) - ${newStatus}`,
+                                total: isAccept ? "+" + amountFormatted : amountFormatted,
+                                status: riwayatStatus
+                            });
+                        }
+
+                        await fbDbMod.update(targetUserRef, {
+                            saldo: updatedSaldo,
+                            riwayat: updatedRiwayat
+                        });
+                    }
+                }
+            } else {
+                const list = readLocalDeposits().map(item =>
+                    item.id === requestId ? { ...item, status: newStatus, processedAt: Date.now() } : item
+                );
+                writeLocalDeposits(list);
+                depositRequests = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                if (target.userUid) {
+                    const localUserKey = `gmailStore_local_${target.userUid}`;
+                    const uVal = JSON.parse(localStorage.getItem(localUserKey) || "null");
+                    if (uVal) {
+                        const currentSaldo = Number(uVal.saldo) || 0;
+                        uVal.saldo = isAccept ? currentSaldo + amountNum : currentSaldo;
+                        uVal.riwayat = Array.isArray(uVal.riwayat) ? uVal.riwayat : [];
+                        if (target.historyId) {
+                            const idx = uVal.riwayat.findIndex(r => r.id === target.historyId);
+                            if (idx !== -1) {
+                                uVal.riwayat[idx].status = riwayatStatus;
+                                uVal.riwayat[idx].total = isAccept ? "+" + amountFormatted : amountFormatted;
+                            }
+                        }
+                        localStorage.setItem(localUserKey, JSON.stringify(uVal));
+                        if (target.userUid === currentUid) {
+                            userData = uVal;
+                            window.syncUserUI();
+                        }
+                    }
+                }
+                allUsersList = readAllLocalUsers();
+                renderAdminUsersSelect();
+                renderAdminDepositsUI();
+            }
+
+            alert(isAccept
+                ? `Deposit ${amountFormatted} milik ${target.userName} DITERIMA dan saldo sudah ditambahkan.`
+                : `Deposit ${amountFormatted} milik ${target.userName} DITOLAK.`
+            );
+        };
+
+        // ==========================================
+        // LISTENER DATA USER AKTIF
+        // ==========================================
+        function attachUserListener(uid, fallbackProfile = {}) {
+            if (unsubscribeUserDb) {
+                unsubscribeUserDb();
+                unsubscribeUserDb = null;
+            }
+
+            if (isFirebaseConfigured && db && fbDbMod) {
+                const userRef = fbDbMod.ref(db, `users/${uid}`);
+                unsubscribeUserDb = fbDbMod.onValue(userRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        const val = snapshot.val();
+                        const resolvedRole = computeIsAdmin(val.email || fallbackProfile.email, val.role) ? "admin" : "user";
+                        isAdmin = resolvedRole === "admin";
+                        userData = {
+                            nama: val.nama || fallbackProfile.nama || "Member",
+                            email: val.email || fallbackProfile.email || "",
+                            wa: val.wa || fallbackProfile.wa || "",
+                            role: resolvedRole,
+                            saldo: Number(val.saldo) || 0,
+                            riwayat: Array.isArray(val.riwayat) ? val.riwayat : []
+                        };
+                    } else {
+                        const resolvedRole = computeIsAdmin(fallbackProfile.email, "user") ? "admin" : "user";
+                        isAdmin = resolvedRole === "admin";
+                        userData = {
+                            nama: fallbackProfile.nama || "Member",
+                            email: fallbackProfile.email || "",
+                            wa: fallbackProfile.wa || "",
+                            role: resolvedRole,
+                            saldo: 0,
+                            riwayat: [{
+                                id: "init_" + Date.now(),
+                                tanggal: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }),
+                                keterangan: "Akun Terdaftar di Firebase",
+                                total: "Rp 0",
+                                status: "Aktif"
+                            }]
+                        };
+                        fbDbMod.set(userRef, userData);
+                    }
+                    attachAdminDepositsListener();
+                    attachAdminUsersListener();
+                    syncUserUI();
+                });
+            } else {
+                const localKey = `gmailStore_local_${uid}`;
+                const saved = JSON.parse(localStorage.getItem(localKey));
+                if (saved) {
+                    const resolvedRole = computeIsAdmin(saved.email || fallbackProfile.email, saved.role) ? "admin" : "user";
+                    isAdmin = resolvedRole === "admin";
+                    userData = { ...saved, role: resolvedRole };
+                } else {
+                    const resolvedRole = computeIsAdmin(fallbackProfile.email, "user") ? "admin" : "user";
+                    isAdmin = resolvedRole === "admin";
+                    userData = {
+                        nama: fallbackProfile.nama || "Member",
+                        email: fallbackProfile.email || "",
+                        wa: fallbackProfile.wa || "",
+                        role: resolvedRole,
+                        saldo: 0,
+                        riwayat: [{
+                            id: "init_" + Date.now(),
+                            tanggal: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }),
+                            keterangan: "Akun Terdaftar (Mode Lokal)",
+                            total: "Rp 0",
+                            status: "Aktif"
+                        }]
+                    };
+                    localStorage.setItem(localKey, JSON.stringify(userData));
+                }
+                attachAdminDepositsListener();
+                attachAdminUsersListener();
+                syncUserUI();
+            }
+        }
+
+        async function persistUserData() {
+            if (!currentUid) return;
+            if (isFirebaseConfigured && db && fbDbMod) {
+                await fbDbMod.set(fbDbMod.ref(db, `users/${currentUid}`), userData);
+            } else {
+                localStorage.setItem(`gmailStore_local_${currentUid}`, JSON.stringify(userData));
+            }
+            syncUserUI();
+        }
+
+        window.handleRegister = async function(e) {
+            e.preventDefault();
+            clearAuthError();
+
+            const nama = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim();
+            const wa = document.getElementById("regWA").value.trim();
+            const password = document.getElementById("regPassword").value;
+
+            const btn = document.getElementById("btnRegisterSubmit");
+            btn.disabled = true;
+            btn.innerText = "Mendaftarkan...";
+
+            try {
+                const resolvedRole = computeIsAdmin(email, "user") ? "admin" : "user";
+                if (isFirebaseConfigured && auth && fbAuthMod && fbDbMod) {
+                    const cred = await fbAuthMod.createUserWithEmailAndPassword(auth, email, password);
+                    const uid = cred.user.uid;
+                    currentUid = uid;
+                    if (resolvedRole !== "admin") {
+                        preferredAdminTargetUid = uid;
+                    }
+                    isAdmin = resolvedRole === "admin";
+                    const initialData = {
+                        nama,
+                        email,
+                        wa,
+                        role: resolvedRole,
+                        saldo: 0,
+                        riwayat: [{
+                            id: "reg_" + Date.now(),
+                            tanggal: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }),
+                            keterangan: "Registrasi Akun Baru",
+                            total: "Rp 0",
+                            status: "Selesai"
+                        }]
+                    };
+                    await fbDbMod.set(fbDbMod.ref(db, `users/${uid}`), initialData);
+                    userData = initialData;
+                    attachUserListener(uid, initialData);
+                    enterStoreUI();
+                } else {
+                    const uid = encodeSafeId(email);
+                    currentUid = uid;
+                    if (resolvedRole !== "admin") {
+                        preferredAdminTargetUid = uid;
+                    }
+                    isAdmin = resolvedRole === "admin";
+                    const initialData = {
+                        nama,
+                        email,
+                        wa,
+                        role: resolvedRole,
+                        saldo: 0,
+                        riwayat: [{
+                            id: "reg_" + Date.now(),
+                            tanggal: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }),
+                            keterangan: "Registrasi Akun Baru (Lokal)",
+                            total: "Rp 0",
+                            status: "Selesai"
+                        }]
+                    };
+                    localStorage.setItem(`gmailStore_local_${uid}`, JSON.stringify(initialData));
+                    localStorage.setItem("gmailStore_active_local_uid", uid);
+                    userData = initialData;
+                    attachUserListener(uid, initialData);
+                    enterStoreUI();
+                }
+            } catch (err) {
+                showAuthError(err.message || "Gagal mendaftar. Periksa kembali data Anda.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Daftar & Masuk Sekarang";
+            }
+        };
+
+        window.handleLogin = async function(e) {
+            e.preventDefault();
+            clearAuthError();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+
+            const btn = document.getElementById("btnLoginSubmit");
+            btn.disabled = true;
+            btn.innerText = "Memeriksa Akun...";
+
+            try {
+                if (isFirebaseConfigured && auth && fbAuthMod) {
+                    const cred = await fbAuthMod.signInWithEmailAndPassword(auth, email, password);
+                    currentUid = cred.user.uid;
+                    isAdmin = computeIsAdmin(email, "user");
+                    if (!isAdmin) {
+                        preferredAdminTargetUid = cred.user.uid;
+                    }
+                    attachUserListener(currentUid, { email });
+                    enterStoreUI();
+                } else {
+                    const uid = encodeSafeId(email);
+                    const saved = JSON.parse(localStorage.getItem(`gmailStore_local_${uid}`));
+                    if (!saved) {
+                        showAuthError("Akun belum terdaftar. Silakan klik tab DAFTAR terlebih dahulu.");
+                        return;
+                    }
+                    currentUid = uid;
+                    isAdmin = computeIsAdmin(saved.email || email, saved.role);
+                    if (!isAdmin) {
+                        preferredAdminTargetUid = uid;
+                    }
+                    localStorage.setItem("gmailStore_active_local_uid", uid);
+                    userData = { ...saved, role: isAdmin ? "admin" : "user" };
+                    attachUserListener(uid, userData);
+                    enterStoreUI();
+                }
+            } catch (err) {
+                showAuthError("Email atau password salah / belum terdaftar.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Masuk ke Toko";
+            }
+        };
+
+        window.handleLogout = async function() {
+            toggleSidebar();
+            if (unsubscribeDepositsDb) {
+                unsubscribeDepositsDb();
+                unsubscribeDepositsDb = null;
+            }
+            if (unsubscribeAllUsersDb) {
+                unsubscribeAllUsersDb();
+                unsubscribeAllUsersDb = null;
+            }
+            isAdmin = false;
+            allUsersList = [];
+            renderAdminUsersSelect();
+            renderAdminDepositsUI();
+
+            if (isFirebaseConfigured && auth && fbAuthMod) {
+                await fbAuthMod.signOut(auth);
+            } else {
+                localStorage.removeItem("gmailStore_active_local_uid");
+            }
+            currentUid = null;
+            enterAuthGateUI();
+        };
+
+        if (isFirebaseConfigured && auth && fbAuthMod) {
+            fbAuthMod.onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    currentUid = user.uid;
+                    isAdmin = computeIsAdmin(user.email, "user");
+                    if (!isAdmin) {
+                        preferredAdminTargetUid = user.uid;
+                    }
+                    attachUserListener(user.uid, { email: user.email });
+                    enterStoreUI();
+                } else {
+                    currentUid = null;
+                    isAdmin = false;
+                    renderAdminDepositsUI();
+                    enterAuthGateUI();
+                }
+            });
+        } else {
+            const activeLocalUid = localStorage.getItem("gmailStore_active_local_uid");
+            if (activeLocalUid) {
+                const saved = JSON.parse(localStorage.getItem(`gmailStore_local_${activeLocalUid}`));
+                if (saved) {
+                    currentUid = activeLocalUid;
+                    isAdmin = computeIsAdmin(saved.email, saved.role);
+                    if (!isAdmin) {
+                        preferredAdminTargetUid = activeLocalUid;
+                    }
+                    userData = { ...saved, role: isAdmin ? "admin" : "user" };
+                    attachUserListener(activeLocalUid, userData);
+                    enterStoreUI();
+                } else {
+                    enterAuthGateUI();
+                }
+            } else {
+                enterAuthGateUI();
+            }
+        }
+
+        // ==========================================
+        // 1. FILTER STOK & PENCARIAN KATALOG TOKO GMAIL
+        // ==========================================
+        let activeStockFilter = "all";
+
+        window.filterProducts = function(stockType, btnElement) {
+            activeStockFilter = stockType;
+            document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+            if (btnElement) btnElement.classList.add("active");
+            window.applyProductFilters();
+        };
+
+        window.applyProductFilters = function() {
+            const keyword = (document.getElementById("productSearch").value || "").toLowerCase().trim();
+            const cards = document.querySelectorAll("#productGrid .card");
+
+            cards.forEach(card => {
+                const cardStock = card.getAttribute("data-stock");
+                const cardText = card.innerText.toLowerCase();
+                const matchStock = activeStockFilter === "all" || cardStock === activeStockFilter;
+                const matchSearch = keyword === "" || cardText.includes(keyword);
+
+                card.style.display = (matchStock && matchSearch) ? "flex" : "none";
+            });
+        };
+
+        // ==========================================
+        // 2. SINKRONISASI UI USER, SALDO, PROFIL & RIWAYAT
+        // ==========================================
+        window.syncUserUI = function() {
+            renderStoreMetrics();
+            syncReadyStocks();
+            const saldoFormatted = "Rp " + (Number(userData.saldo) || 0).toLocaleString("id-ID");
+            const roleBadge = document.getElementById("headerRoleBadge");
+            if (roleBadge) {
+                roleBadge.innerText = isAdmin ? "ADMIN" : "USER";
+                roleBadge.className = "role-pill " + (isAdmin ? "role-admin" : "role-user");
+            }
+            const sidebarRoleLabel = document.getElementById("sidebarRoleLabel");
+            if (sidebarRoleLabel) {
+                sidebarRoleLabel.innerText = isAdmin ? "Admin" : "Member";
+            }
+
+            document.getElementById("headerSaldoText").innerText = saldoFormatted;
+            document.getElementById("sidebarUserName").innerText = userData.nama || "Member";
+            document.getElementById("sidebarSaldo").innerText = saldoFormatted;
+            document.getElementById("profilSaldoText").innerText = saldoFormatted;
+            document.getElementById("orderModalSaldo").innerText = saldoFormatted;
+            document.getElementById("profilNama").value = userData.nama || "";
+            document.getElementById("profilEmail").value = userData.email || "";
+            document.getElementById("profilWA").value = userData.wa || "";
+
+            const tbody = document.getElementById("trxTableBody");
+            tbody.innerHTML = "";
+            const list = Array.isArray(userData.riwayat) ? userData.riwayat : [];
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#a5a3bd;">Belum ada transaksi.</td></tr>`;
+            } else {
+                list.forEach(item => {
+                    let badgeClass = "status-pending";
+                    if (item.status === "Selesai" || item.status === "Aktif") {
+                        badgeClass = "status-sukses";
+                    } else if (item.status === "Ditolak") {
+                        badgeClass = "status-ditolak";
+                    }
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${item.tanggal}</td>
+                            <td>${item.keterangan}</td>
+                            <td><strong>${item.total}</strong></td>
+                            <td><span class="status-pill ${badgeClass}">${item.status}</span></td>
+                        </tr>
+                    `;
+                });
+            }
+
+            renderAdminDepositsUI();
+        };
+
+        window.toggleSidebar = function() {
+            const drawer = document.getElementById("sidebarDrawer");
+            const overlay = document.getElementById("sidebarOverlay");
+            const isOpen = drawer.classList.contains("open");
+            if (isOpen) {
+                drawer.classList.remove("open");
+                overlay.style.display = "none";
+            } else {
+                window.syncUserUI();
+                drawer.classList.add("open");
+                overlay.style.display = "block";
+            }
+        };
+
+        window.openFeatureModal = function(modalId) {
+            if (modalId === "adminDepositModal" && !isAdmin) {
+                alert("Akses ditolak: Menu ini khusus untuk akun Admin.");
+                return;
+            }
+            const drawer = document.getElementById("sidebarDrawer");
+            if (drawer && drawer.classList.contains("open")) {
+                window.toggleSidebar();
+            }
+            window.syncUserUI();
+            if (modalId === "adminDepositModal") {
+                renderAdminUsersSelect();
+            }
+            document.getElementById(modalId).style.display = "flex";
+        };
+
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        };
+
+        // ==========================================
+        // 2B. LOGIKA PRODUK LAINNYA + MARKETING
+        // ==========================================
+        window.openOtherProductsModal = function() {
+            const drawer = document.getElementById("sidebarDrawer");
+            if (drawer && drawer.classList.contains("open")) {
+                window.toggleSidebar();
+            }
+            document.getElementById("otherProductsModal").style.display = "flex";
+            renderNokosTable();
+            updateSmmPreview();
+        };
+
+        window.switchOtherCategory = function(catKey, btnEl) {
+            document.querySelectorAll("#otherCategoryTabs .cat-tab-btn").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            document.querySelectorAll(".other-cat-panel").forEach(p => p.classList.remove("active"));
+            const targetPanel = document.getElementById("cat-" + catKey);
+            if (targetPanel) targetPanel.classList.add("active");
+            if (catKey === "nokos") renderNokosTable();
+            if (catKey === "smm") updateSmmPreview();
+        };
+
+        const pteroPackages = [
+            { name: "Panel Ptero 1GB", price: 5000, tag: "READY", desc: ["RAM 1GB • CPU 30% • Disk 5GB", "Anti Delay & Uptime Stabil", "Cocok untuk Bot Pemula"] },
+            { name: "Panel Ptero 2GB", price: 8000, tag: "READY", desc: ["RAM 2GB • CPU 50% • Disk 10GB", "Performa Lancar 24/7", "Cocok untuk Bot Aktif"] },
+            { name: "Panel Ptero 3GB", price: 11000, tag: "READY", desc: ["RAM 3GB • CPU 70% • Disk 15GB", "Respons Cepat Multi-Fitur", "Cocok untuk Grup & Store Bot"] },
+            { name: "Panel Ptero 4GB", price: 14000, tag: "READY", desc: ["RAM 4GB • CPU 90% • Disk 20GB", "Kapasitas Luas & Stabil", "Cocok untuk Bot Menengah"] },
+            { name: "Panel Ptero 5GB", price: 17000, tag: "POPULER", desc: ["RAM 5GB • CPU 110% • Disk 25GB", "Pilihan Favorit Buyer", "Cocok untuk Bot High Traffic"] },
+            { name: "Panel Ptero 6GB", price: 20000, tag: "READY", desc: ["RAM 6GB • CPU 130% • Disk 30GB", "Akses Panel Mudah", "Cocok untuk Bot + Database"] },
+            { name: "Panel Ptero 7GB", price: 23000, tag: "READY", desc: ["RAM 7GB • CPU 150% • Disk 35GB", "Resource Lega & Anti Lag", "Cocok untuk Multi-Worker"] },
+            { name: "Panel Ptero 8GB", price: 26000, tag: "READY", desc: ["RAM 8GB • CPU 170% • Disk 40GB", "Performa Tinggi", "Cocok untuk Proyek Besar"] },
+            { name: "Panel Ptero 9GB", price: 29000, tag: "READY", desc: ["RAM 9GB • CPU 190% • Disk 45GB", "Kapasitas Besar & Stabil", "Cocok untuk Sistem Otomatis"] },
+            { name: "Panel Ptero 10GB", price: 32000, tag: "READY", desc: ["RAM 10GB • CPU 210% • Disk 50GB", "Resource Maksimal", "Cocok untuk Bot Skala Besar"] },
+            { name: "Panel Ptero Unlimited (UNLI)", price: 38000, tag: "BEST SELLER", desc: ["RAM & Disk Unli (Fair Use)", "Bebas Buat Server Sesuai Kuota", "Cocok untuk Jualan / Proyek"] },
+            { name: "Reseller Panel Pterodactyl", price: 45000, tag: "CUAN", desc: ["Bisa Create Panel untuk Buyer", "Harga Modal Murah", "Cocok untuk Buka Jasa Panel"] },
+            { name: "Admin Panel Pterodactyl", price: 65000, tag: "PRO", desc: ["Bisa Create Panel & Reseller", "Akses Manajemen Lebih Luas", "Cocok untuk Bisnis Hosting"] },
+            { name: "Owner Panel Pterodactyl", price: 95000, tag: "VIP", desc: ["Akses Tertinggi (Create Admin/Reseller/Panel)", "Full Kontrol & Margin Maksimal", "Cocok untuk Owner Toko Panel"] }
+        ];
+
+        const unbanBotWebProducts = [
+            { name: "Murid Unban (Kelas Pemula - Pro)", price: 35000, tag: "PROMO", desc: ["Materi & Metode Unban WA/Sosmed", "Bimbingan Grup & Update Metode", "Bisa Buka Jasa Unban Sendiri"] },
+            { name: "Jasa Unban WhatsApp / Akun", price: 25000, tag: "FAST", desc: ["Proses Penanganan Banding Akun", "Konsultasi Kendala Sebelum Eksekusi", "Garansi Sesuai Ketentuan Kasus"] },
+            { name: "Sewa Bot WhatsApp / Telegram (30 Hari)", price: 15000, tag: "24/7 ON", desc: ["Bot Aktif 24 Jam Nonstop", "Fitur Auto-Respond, Anti-Link & Grup", "Bisa Request Nama Bot & Prefix"] },
+            { name: "Jasa Bikin Website (Landing / Toko / Bisnis)", price: 150000, tag: "CUSTOM", desc: ["Desain Responsif HP & Laptop", "Integrasi WhatsApp / Katalog Produk", "Revisi & Panduan Pengelolaan"] },
+            { name: "Domain .MY.ID / .BIZ.ID (1 Tahun)", price: 18000, tag: "READY", desc: ["Aktif 1 Tahun Penuh", "Bisa Arahkan ke Hosting / Vercel / Blogger", "Cocok untuk Website Murah & Brand"] },
+            { name: "Domain .COM (1 Tahun)", price: 165000, tag: "POPULER", desc: ["Ekstensi Domain Global Terpercaya", "Cocok untuk Perusahaan & Toko Online", "Bantuan Setting DNS Awal"] }
+        ];
+
+        const ppobProducts = [
+            { name: "Token PLN Prabayar Rp 20.000", price: 21500, tag: "INSTAN", desc: ["Kode 20 Digit Token Listrik PLN", "Bisa untuk Semua Meteran Prabayar", "Proses Cepat & Aman"] },
+            { name: "Token PLN Prabayar Rp 50.000", price: 51500, tag: "INSTAN", desc: ["Kode 20 Digit Token Listrik PLN", "Admin Ringan & Transparan", "Cocok untuk Rumah & Kost"] },
+            { name: "Token PLN Prabayar Rp 100.000", price: 101500, tag: "INSTAN", desc: ["Kode 20 Digit Token Listrik PLN", "Cocok untuk Toko / Kantor / Usaha", "Proses Kilat"] },
+            { name: "Pulsa All Operator Rp 25.000", price: 26000, tag: "ALL OP", desc: ["Telkomsel, Indosat, XL, Axis, Tri, Smartfren", "Menambah Masa Aktif Kartu", "Masuk ke Nomor Tujuan"] },
+            { name: "Pulsa All Operator Rp 50.000", price: 50500, tag: "ALL OP", desc: ["Support Semua Operator Nasional", "Cocok untuk Paket Data & Telepon", "Harga Bersaing"] },
+            { name: "Paket Kuota Internet Harian / Bulanan", price: 30000, tag: "KUOTA", desc: ["Pilihan Kuota Utama, Apps & Malam", "Berlaku untuk Operator Pilihan", "Aktif Langsung ke Nomor"] }
+        ];
+
+        const gameTopupProducts = [
+            { name: "Mobile Legends — 86 Diamonds", price: 22000, tag: "MLBB", desc: ["Cukup Input User ID & Zone ID", "Legal & Aman 100%", "Cocok untuk Skin & Event"] },
+            { name: "Free Fire — 140 Diamonds", price: 20000, tag: "FF", desc: ["Cukup Input Player ID Free Fire", "Proses Cepat & Terpercaya", "Siap Pakai Spin & Bundle"] },
+            { name: "PUBG Mobile — 60 UC", price: 16000, tag: "PUBGM", desc: ["Cukup Input Character ID", "Aman & Legal", "Cocok untuk Royalle Pass / Crate"] },
+            { name: "Genshin Impact — Welkin Moon", price: 75000, tag: "GENSHIN", desc: ["300 Genesis Crystals + 90 Primo/Hari", "Input UID & Server", "Hemat untuk Tabungan Gacha"] },
+            { name: "Roblox — 80 Robux (Via Gamepass/Gift)", price: 18500, tag: "ROBLOX", desc: ["Cocok untuk Item Avatar & Gamepass", "Proses Aman & Terarah", "Support Panduan Order"] },
+            { name: "Valorant — 300 Points", price: 42000, tag: "VALORANT", desc: ["Cukup Input Riot ID (#Tag)", "Legal & Resmi", "Cocok untuk Skin / Battlepass"] }
+        ];
+
+        const appsPremiumProducts = [
+            { name: "CapCut Pro / Premium (1 Bulan)", price: 18000, tag: "BEST SELLER", desc: ["Akses Template & Efek Pro", "Export HD Tanpa Watermark", "Cocok untuk Konten Kreator"] },
+            { name: "Netflix Premium (1 Bulan Sharing/Private)", price: 32000, tag: "POPULER", desc: ["Kualitas Tayangan Hingga 4K UHD", "Bebas Iklan & Banyak Film/Series", "Akun/Profil Siap Tonton"] },
+            { name: "Spotify Premium Individual (1 Bulan)", price: 22000, tag: "MUSIK", desc: ["Putar Musik Offline & Bebas Iklan", "Skip Bebas & Kualitas Audio Jernih", "Cocok untuk Kerja & Santai"] },
+            { name: "Canva Pro / Premium (1 Bulan / Invite)", price: 12000, tag: "DESAIN", desc: ["Akses Elemen, Font & Template Pro", "Background Remover & Magic Resize", "Cocok untuk Bisnis & Sosmed"] },
+            { name: "YouTube Premium (1 Bulan)", price: 16000, tag: "NO ADS", desc: ["Nonton YouTube Bebas Iklan", "Background Play & Download Video", "Termasuk YouTube Music"] },
+            { name: "Alight Motion Pro (1 Tahun)", price: 24000, tag: "EDITOR", desc: ["Fitur Keyframe, XML & Efek Lengkap", "Tanpa Watermark", "Cocok untuk Motion & JJ Editor"] },
+            { name: "ChatGPT Plus / AI Pro (1 Bulan)", price: 65000, tag: "AI PRO", desc: ["Akses Model AI Canggih & Analisis", "Membantu Coding, Riset & Penulisan", "Produktivitas Maksimal"] },
+            { name: "Disney+ Hotstar / Vidio / WeTV (1 Bulan)", price: 25000, tag: "STREAMING", desc: ["Pilihan Platform Hiburan & Drama", "Kualitas HD & Subtitle Lengkap", "Cocok untuk Hiburan Harian"] }
+        ];
+
+        function renderCatalogGrid(containerId, items, unitLabel) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = items.map(item => `
+                <div class="card" data-stock="ready">
+                    <div>
+                        <span class="stock-badge stock-ready">● ${item.tag}</span>
+                        <h3>${item.name}</h3>
+                        <div class="price">Rp ${item.price.toLocaleString("id-ID")} <span>/ ${unitLabel}</span></div>
+                        <ul class="features-list">
+                            ${item.desc.map(d => `<li>✅ ${d}</li>`).join("")}
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-order btn-purple" onclick="openOrderModal('${item.name.replace(/'/g, "\\'")}', ${item.price}, '${unitLabel}')">Order Sekarang</button>
+                </div>
+            `).join("");
+        }
+
+        renderCatalogGrid("pteroGrid", pteroPackages, "paket");
+        renderCatalogGrid("unbanBotWebGrid", unbanBotWebProducts, "layanan");
+        renderCatalogGrid("ppobGrid", ppobProducts, "transaksi");
+        renderCatalogGrid("gameTopupGrid", gameTopupProducts, "paket");
+        renderCatalogGrid("appsPremiumGrid", appsPremiumProducts, "paket");
+
+        // ==========================================
+        // 2C. NOKOS VIRTUAL (270+ NEGARA & OPERATOR + HARGA 8.000 - 70.000)
+        // ==========================================
+        const baseCountries = [
+            ["Indonesia", "+62", ["Telkomsel", "Indosat IM3", "XL Axiata", "Axis", "Tri (3)", "Smartfren"]],
+            ["Malaysia", "+60", ["CelcomDigi", "Maxis", "U Mobile", "Unifi Mobile"]],
+            ["Singapore", "+65", ["Singtel", "StarHub", "M1", "SIMBA"]],
+            ["United States", "+1", ["AT&T", "Verizon", "T-Mobile", "Mint Mobile"]],
+            ["United Kingdom", "+44", ["EE", "Vodafone UK", "O2", "Three UK"]],
+            ["Philippines", "+63", ["Globe", "Smart", "DITO", "TNT"]],
+            ["Vietnam", "+84", ["Viettel", "VNPT VinaPhone", "MobiFone"]],
+            ["Thailand", "+66", ["AIS", "TrueMove H", "dtac"]],
+            ["India", "+91", ["Jio", "Airtel", "Vi (Vodafone Idea)", "BSNL"]],
+            ["Japan", "+81", ["NTT Docomo", "au (KDDI)", "SoftBank", "Rakuten Mobile"]],
+            ["South Korea", "+82", ["SK Telecom", "KT", "LG U+"]],
+            ["China", "+86", ["China Mobile", "China Unicom", "China Telecom"]],
+            ["Australia", "+61", ["Telstra", "Optus", "Vodafone AU"]],
+            ["Germany", "+49", ["Telekom DE", "Vodafone DE", "O2 DE"]],
+            ["France", "+33", ["Orange", "SFR", "Bouygues Telecom", "Free"]],
+            ["Netherlands", "+31", ["KPN", "Vodafone NL", "Odido"]],
+            ["Brazil", "+55", ["Vivo", "Claro", "TIM"]],
+            ["Mexico", "+52", ["Telcel", "AT&T Mexico", "Movistar"]],
+            ["Canada", "+1-CA", ["Rogers", "Bell", "Telus"]],
+            ["Russia", "+7", ["MTS", "MegaFon", "Beeline", "Tele2"]],
+            ["Turkey", "+90", ["Turkcell", "Vodafone TR", "Turk Telekom"]],
+            ["Saudi Arabia", "+966", ["STC", "Mobily", "Zain KSA"]],
+            ["United Arab Emirates", "+971", ["e& (Etisalat)", "du"]],
+            ["Egypt", "+20", ["Vodafone Egypt", "Orange Egypt", "Etisalat Misr", "WE"]],
+            ["Nigeria", "+234", ["MTN Nigeria", "Airtel NG", "Glo", "9mobile"]],
+            ["South Africa", "+27", ["Vodacom", "MTN SA", "Cell C", "Telkom"]],
+            ["Argentina", "+54", ["Personal", "Claro AR", "Movistar AR"]],
+            ["Colombia", "+57", ["Claro CO", "Movistar CO", "Tigo"]],
+            ["Spain", "+34", ["Movistar ES", "Vodafone ES", "Orange ES", "Yoigo"]],
+            ["Italy", "+39", ["TIM", "Vodafone IT", "WINDTRE", "iliad"]],
+            ["Poland", "+48", ["Orange PL", "Play", "Plus", "T-Mobile PL"]],
+            ["Ukraine", "+380", ["Kyivstar", "Vodafone UA", "lifecell"]],
+            ["Pakistan", "+92", ["Jazz", "Zong", "Telenor PK", "Ufone"]],
+            ["Bangladesh", "+880", ["Grameenphone", "Robi", "Banglalink", "Teletalk"]],
+            ["Taiwan", "+886", ["Chunghwa Telecom", "Taiwan Mobile", "FarEasTone"]],
+            ["Hong Kong", "+852", ["HKT (1O1O/csl)", "SmarTone", "3HK", "CMHK"]],
+            ["Macao", "+853", ["CTM", "3 Macau", "MTel"]],
+            ["Brunei", "+673", ["DST", "Imagine", "Progresif"]],
+            ["Cambodia", "+855", ["Smart Axiata", "Cellcard", "Metfone"]],
+            ["Laos", "+856", ["Lao Telecom", "Unitel", "ETL"]],
+            ["Myanmar", "+95", ["MPT", "Atom", "Ooredoo MM", "Mytel"]],
+            ["Sri Lanka", "+94", ["Dialog", "Mobitel", "Hutch", "Airtel LK"]],
+            ["Nepal", "+977", ["Nepal Telecom", "Ncell"]],
+            ["Qatar", "+974", ["Ooredoo Qatar", "Vodafone Qatar"]],
+            ["Kuwait", "+965", ["Zain KW", "Ooredoo KW", "stc Kuwait"]],
+            ["Bahrain", "+973", ["Batelco", "Zain BH", "stc Bahrain"]],
+            ["Oman", "+968", ["Omantel", "Ooredoo Oman"]],
+            ["Jordan", "+962", ["Zain JO", "Orange Jordan", "Umniah"]],
+            ["Israel", "+972", ["Partner", "Cellcom", "Hot Mobile"]],
+            ["Morocco", "+212", ["Maroc Telecom", "Orange MA", "Inwi"]],
+            ["Algeria", "+213", ["Mobilis", "Djezzy", "Ooredoo DZ"]],
+            ["Tunisia", "+216", ["Tunisie Telecom", "Ooredoo TN", "Orange TN"]],
+            ["Kenya", "+254", ["Safaricom", "Airtel Kenya", "Telkom KE"]],
+            ["Ghana", "+233", ["MTN Ghana", "Telecel Ghana", "AirtelTigo"]],
+            ["Tanzania", "+255", ["Vodacom TZ", "Airtel TZ", "Tigo TZ", "Halotel"]],
+            ["Uganda", "+256", ["MTN Uganda", "Airtel Uganda"]],
+            ["Ethiopia", "+251", ["Ethio Telecom", "Safaricom Ethiopia"]],
+            ["Senegal", "+221", ["Orange SN", "Free Senegal", "Expresso"]],
+            ["Ivory Coast", "+225", ["Orange CI", "MTN CI", "Moov Africa"]],
+            ["Cameroon", "+237", ["MTN Cameroon", "Orange CM"]],
+            ["Angola", "+244", ["Unitel", "Africell AO"]],
+            ["Mozambique", "+258", ["Vodacom MZ", "Tmcel", "Movitel"]],
+            ["Zambia", "+260", ["MTN Zambia", "Airtel ZM", "Zamtel"]],
+            ["Zimbabwe", "+263", ["Econet", "NetOne", "Telecel ZW"]],
+            ["Rwanda", "+250", ["MTN Rwanda", "Airtel RW"]],
+            ["Namibia", "+264", ["MTC", "TN Mobile"]],
+            ["Botswana", "+267", ["Mascom", "Orange BW", "BTC"]],
+            ["Mauritius", "+230", ["my.t", "Emtel", "MTML"]],
+            ["Sweden", "+46", ["Telia", "Tele2", "Tre", "Telenor SE"]],
+            ["Norway", "+47", ["Telenor NO", "Telia NO", "Ice"]],
+            ["Finland", "+358", ["Elisa", "Telia FI", "DNA"]],
+            ["Denmark", "+45", ["TDC NET", "Telenor DK", "Telia DK", "3 Denmark"]],
+            ["Belgium", "+32", ["Proximus", "Orange BE", "BASE"]],
+            ["Switzerland", "+41", ["Swisscom", "Sunrise", "Salt"]],
+            ["Austria", "+43", ["A1", "Magenta Telekom", "Drei"]],
+            ["Portugal", "+351", ["MEO", "NOS", "Vodafone PT"]],
+            ["Greece", "+30", ["Cosmote", "Vodafone GR", "Nova"]],
+            ["Ireland", "+353", ["Vodafone IE", "Three IE", "eir"]],
+            ["Czechia", "+420", ["O2 CZ", "T-Mobile CZ", "Vodafone CZ"]],
+            ["Hungary", "+36", ["Telekom HU", "Yettel", "Vodafone HU"]],
+            ["Romania", "+40", ["Orange RO", "Vodafone RO", "Digi", "Telekom RO"]],
+            ["Bulgaria", "+359", ["A1 BG", "Yettel BG", "Vivacom"]],
+            ["Croatia", "+385", ["Hrvatski Telekom", "A1 HR", "Telemach"]],
+            ["Serbia", "+381", ["mts", "Yettel RS", "A1 RS"]],
+            ["Slovakia", "+421", ["Orange SK", "Telekom SK", "O2 SK"]],
+            ["Slovenia", "+386", ["Telekom Slovenije", "A1 SI", "Telemach SI"]],
+            ["Lithuania", "+370", ["Telia LT", "Bitė", "Tele2 LT"]],
+            ["Latvia", "+371", ["LMT", "Tele2 LV", "Bite LV"]],
+            ["Estonia", "+372", ["Telia EE", "Elisa EE", "Tele2 EE"]],
+            ["Iceland", "+354", ["Siminn", "Vodafone IS", "Nova IS"]],
+            ["Luxembourg", "+352", ["POST Luxembourg", "Orange LU", "LOL"]],
+            ["Malta", "+356", ["Epic", "GO", "Melita"]],
+            ["Cyprus", "+357", ["Cyta", "Epic CY", "PrimeTel"]],
+            ["Belarus", "+375", ["A1 BY", "MTS BY", "life:) BY"]],
+            ["Kazakhstan", "+7-KZ", ["Kcell", "Beeline KZ", "Tele2/Altel"]],
+            ["Uzbekistan", "+998", ["Ucell", "Uzmobile", "Beeline UZ", "Mobiuz"]],
+            ["Azerbaijan", "+994", ["Azercell", "Bakcell", "Nar"]],
+            ["Georgia", "+995", ["MagtiCom", "Silknet", "Cellfie"]],
+            ["Armenia", "+374", ["Viva-MTS", "Team Telecom", "Ucom"]],
+            ["Mongolia", "+976", ["Mobicom", "Unitel MN", "Skytel", "G-Mobile"]],
+            ["Chile", "+56", ["Entel", "Movistar CL", "WOM", "Claro CL"]],
+            ["Peru", "+51", ["Movistar PE", "Claro PE", "Entel PE", "Bitel"]],
+            ["Ecuador", "+593", ["Claro EC", "Movistar EC", "CNT"]],
+            ["Venezuela", "+58", ["Movistar VE", "Digitel", "Movilnet"]],
+            ["Uruguay", "+598", ["Antel", "Movistar UY", "Claro UY"]],
+            ["Paraguay", "+595", ["Tigo PY", "Personal PY", "Claro PY"]],
+            ["Bolivia", "+591", ["Entel BO", "Tigo BO", "Viva BO"]],
+            ["Costa Rica", "+506", ["kolbi", "Liberty CR", "Claro CR"]],
+            ["Panama", "+507", ["Mas Movil", "Tigo PA"]],
+            ["Dominican Republic", "+1-DO", ["Claro DO", "Altice DO", "Viva DO"]],
+            ["Jamaica", "+1-JM", ["Digicel JM", "Flow"]],
+            ["Trinidad and Tobago", "+1-TT", ["bmobile", "Digicel TT"]],
+            ["New Zealand", "+64", ["Spark", "One NZ", "2degrees"]],
+            ["Fiji", "+679", ["Vodafone Fiji", "Digicel Fiji"]],
+            ["Papua New Guinea", "+675", ["Digicel PNG", "Telikom PNG"]]
+        ];
+
+        const extraRegionsAndCarriers = [
+            "Albania (+355)", "Andorra (+376)", "Antigua & Barbuda (+1-268)", "Bahamas (+1-242)",
+            "Barbados (+1-246)", "Belize (+501)", "Benin (+229)", "Bhutan (+975)",
+            "Bosnia & Herzegovina (+387)", "Burkina Faso (+226)", "Burundi (+257)", "Cabo Verde (+238)",
+            "Cameroon Mobile (+237-M)", "Cayman Islands (+1-345)", "Central African Rep (+236)",
+            "Chad (+235)", "Comoros (+269)", "Congo - Brazzaville (+242)", "Congo - Kinshasa (+243)",
+            "Cook Islands (+682)", "Cuba (+53)", "Curacao (+599)", "Djibouti (+253)",
+            "Dominica (+1-767)", "El Salvador (+503)", "Equatorial Guinea (+240)", "Eritrea (+291)",
+            "Eswatini (+268)", "Faroe Islands (+298)", "French Guiana (+594)", "French Polynesia (+689)",
+            "Gabon (+241)", "Gambia (+220)", "Gibraltar (+350)", "Greenland (+299)",
+            "Grenada (+1-473)", "Guadeloupe (+590)", "Guam (+1-671)", "Guatemala (+502)",
+            "Guernsey (+44-1481)", "Guinea (+224)", "Guinea-Bissau (+245)", "Guyana (+592)",
+            "Haiti (+509)", "Honduras (+504)", "Iraq (+964)", "Isle of Man (+44-1624)",
+            "Jersey (+44-1534)", "Kiribati (+686)", "Kosovo (+383)", "Kyrgyzstan (+996)",
+            "Lebanon (+961)", "Lesotho (+266)", "Liberia (+231)", "Libya (+218)",
+            "Liechtenstein (+423)", "Madagascar (+261)", "Malawi (+265)", "Maldives (+960)",
+            "Mali (+223)", "Marshall Islands (+692)", "Martinique (+596)", "Mauritania (+222)",
+            "Mayotte (+262)", "Micronesia (+691)", "Moldova (+373)", "Monaco (+377)",
+            "Montenegro (+382)", "Montserrat (+1-664)", "Nauru (+674)", "New Caledonia (+687)",
+            "Nicaragua (+505)", "Niger (+227)", "Niue (+683)", "North Macedonia (+389)",
+            "Northern Mariana Is (+1-670)", "Palau (+680)", "Palestine (+970)", "Puerto Rico (+1-787)",
+            "Reunion (+262-RE)", "Saint Kitts & Nevis (+1-869)", "Saint Lucia (+1-758)", "Saint Martin (+590-SM)",
+            "Saint Pierre & Miquelon (+508)", "Saint Vincent & Grenadines (+1-784)", "Samoa (+685)", "San Marino (+378)",
+            "Sao Tome & Principe (+239)", "Seychelles (+248)", "Sierra Leone (+232)", "Sint Maarten (+1-721)",
+            "Solomon Islands (+677)", "Somalia (+252)", "South Sudan (+211)", "Sudan (+249)",
+            "Suriname (+597)", "Syria (+963)", "Tajikistan (+992)", "Timor-Leste (+670-TL)",
+            "Togo (+228)", "Tokelau (+690)", "Tonga (+676)", "Turks & Caicos (+1-649)",
+            "Tuvalu (+688)", "US Virgin Islands (+1-340)", "Vanuatu (+678)", "Vatican City (+39-VA)",
+            "Western Sahara (+212-EH)", "Yemen (+967)", "Zanzibar (+255-ZN)", "North America Virtual (+1-VM)",
+            "EU Roaming SIM (+358-EU)", "Asia Cloud SIM (+852-CL)", "Global Data Virtual (+882-GL)", "LatAm Virtual (+52-VM)",
+            "Africa Cloud SIM (+234-CL)", "UK Virtual VoIP (+44-VOIP)", "ID Virtual Secondary (+62-V2)", "SG Cloud Virtual (+65-CL)",
+            "MY Cloud Virtual (+60-CL)", "PH Cloud Virtual (+63-CL)", "VN Cloud Virtual (+84-CL)", "TH Cloud Virtual (+66-CL)",
+            "IN Cloud Virtual (+91-CL)", "BR Cloud Virtual (+55-CL)", "DE Cloud Virtual (+49-CL)", "FR Cloud Virtual (+33-CL)",
+            "JP Cloud Virtual (+81-CL)", "KR Cloud Virtual (+82-CL)", "SA Cloud Virtual (+966-CL)", "AE Cloud Virtual (+971-CL)",
+            "EG Cloud Virtual (+20-CL)", "TR Cloud Virtual (+90-CL)", "RU Cloud Virtual (+7-CL)", "AU Cloud Virtual (+61-CL)",
+            "NL Cloud Virtual (+31-CL)", "ES Cloud Virtual (+34-CL)", "IT Cloud Virtual (+39-CL)", "PL Cloud Virtual (+48-CL)",
+            "UA Cloud Virtual (+380-CL)", "PK Cloud Virtual (+92-CL)", "BD Cloud Virtual (+880-CL)", "TW Cloud Virtual (+886-CL)",
+            "HK Cloud Virtual (+852-CL)", "NZ Cloud Virtual (+64-CL)", "AR Cloud Virtual (+54-CL)", "CO Cloud Virtual (+57-CL)",
+            "CL Cloud Virtual (+56-CL)", "PE Cloud Virtual (+51-CL)", "ZA Cloud Virtual (+27-CL)", "KE Cloud Virtual (+254-CL)",
+            "GH Cloud Virtual (+233-CL)", "MA Cloud Virtual (+212-CL)", "QA Cloud Virtual (+974-CL)", "KW Cloud Virtual (+965-CL)",
+            "OM Cloud Virtual (+968-CL)", "JO Cloud Virtual (+962-CL)", "KZ Cloud Virtual (+7-KZ-CL)", "UZ Cloud Virtual (+998-CL)",
+            "AZ Cloud Virtual (+994-CL)", "GE Cloud Virtual (+995-CL)", "MN Cloud Virtual (+976-CL)", "RO Cloud Virtual (+40-CL)",
+            "HU Cloud Virtual (+36-CL)", "CZ Cloud Virtual (+420-CL)", "GR Cloud Virtual (+30-CL)", "PT Cloud Virtual (+351-CL)",
+            "SE Cloud Virtual (+46-CL)", "NO Cloud Virtual (+47-CL)", "FI Cloud Virtual (+358-CL)", "DK Cloud Virtual (+45-CL)",
+            "BE Cloud Virtual (+32-CL)", "CH Cloud Virtual (+41-CL)", "AT Cloud Virtual (+43-CL)", "IE Cloud Virtual (+353-CL)",
+            "SK Cloud Virtual (+421-CL)", "SI Cloud Virtual (+386-CL)", "HR Cloud Virtual (+385-CL)", "RS Cloud Virtual (+381-CL)",
+            "BG Cloud Virtual (+359-CL)", "LT Cloud Virtual (+370-CL)", "LV Cloud Virtual (+371-CL)", "EE Cloud Virtual (+372-CL)",
+            "IS Cloud Virtual (+354-CL)", "LU Cloud Virtual (+352-CL)", "MT Cloud Virtual (+356-CL)", "CY Cloud Virtual (+357-CL)",
+            "BY Cloud Virtual (+375-CL)", "BO Cloud Virtual (+591-CL)", "EC Cloud Virtual (+593-CL)", "UY Cloud Virtual (+598-CL)",
+            "PY Cloud Virtual (+595-CL)", "CR Cloud Virtual (+506-CL)", "PA Cloud Virtual (+507-CL)", "DO Cloud Virtual (+1-DO-CL)",
+            "JM Cloud Virtual (+1-JM-CL)", "TT Cloud Virtual (+1-TT-CL)", "FJ Cloud Virtual (+679-CL)", "PG Cloud Virtual (+675-CL)",
+            "NG Cloud Virtual (+234-V2)", "TZ Cloud Virtual (+255-V2)", "UG Cloud Virtual (+256-V2)", "ET Cloud Virtual (+251-V2)"
+        ];
+
+        const nokos270PlusCountries = [];
+        baseCountries.forEach(([country, dial, carriers]) => {
+            nokos270PlusCountries.push({
+                country,
+                dial,
+                carriers
+            });
+        });
+        extraRegionsAndCarriers.forEach((entry, idx) => {
+            const match = entry.match(/^(.*)\s+\(([^)]+)\)$/);
+            const countryName = match ? match[1] : entry;
+            const dialCode = match ? match[2] : "+" + (100 + idx);
+            const c1 = ["Global Carrier A", "OmniNet", "CloudTel", "NexaMobile"][idx % 4];
+            const c2 = ["Global Carrier B", "AeroSIM", "PrimeTel", "VortexNet"][(idx + 1) % 4];
+            nokos270PlusCountries.push({
+                country: countryName,
+                dial: dialCode,
+                carriers: [c1, c2]
+            });
+        });
+
+        function computeNokosPrice(countryIndex, carrierIndex, platformName) {
+            const platformBonus = {
+                "WhatsApp": 8000,
+                "Telegram": 6500,
+                "Google / Gmail": 5000,
+                "TikTok": 3000,
+                "Instagram": 2000,
+                "Discord": 3000,
+                "Dana / E-Wallet": 8000,
+                "Shopee": 2000,
+                "Facebook": 1000,
+                "Twitter / X": 2000,
+                "Netflix / Streaming": 7000,
+                "All Platform OTP": 11000
+            }[platformName] || 2000;
+
+            const raw = 8000 + ((countryIndex * 137 + carrierIndex * 491) % 52000) + platformBonus;
+            const rounded = Math.round(raw / 500) * 500;
+            return Math.min(70000, Math.max(8000, rounded));
+        }
+
+        window.renderNokosTable = function() {
+            const tbody = document.getElementById("nokosTableBody");
+            const countInfo = document.getElementById("nokosCountInfo");
+            if (!tbody || !countInfo) return;
+
+            const platform = document.getElementById("nokosPlatformSelect").value;
+            const search = (document.getElementById("nokosSearchInput").value || "").toLowerCase().trim();
+            const priceFilter = document.getElementById("nokosPriceFilter").value;
+
+            const rows = [];
+            nokos270PlusCountries.forEach((item, cIdx) => {
+                item.carriers.forEach((carrier, opIdx) => {
+                    const price = computeNokosPrice(cIdx, opIdx, platform);
+                    if (priceFilter === "cheap" && (price < 8000 || price > 18000)) return;
+                    if (priceFilter === "mid" && (price < 19000 || price > 40000)) return;
+                    if (priceFilter === "high" && (price < 41000 || price > 70000)) return;
+
+                    const hay = `${item.country} ${item.dial} ${carrier} ${platform}`.toLowerCase();
+                    if (search && !hay.includes(search)) return;
+
+                    rows.push({
+                        country: item.country,
+                        dial: item.dial,
+                        carrier,
+                        platform,
+                        price
+                    });
+                });
+            });
+
+            countInfo.innerText = `Total Negara Terdaftar: ${nokos270PlusCountries.length} Negara • Menampilkan ${rows.length} Opsi Operator & Harga (Rp 8.000 – Rp 70.000)`;
+
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#a5a3bd;padding:18px;">Tidak ada negara/operator yang cocok dengan filter Anda.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.slice(0, 150).map((r, i) => {
+                const labelProduk = `Nokos ${r.country} (${r.dial}) - ${r.carrier} [${r.platform} OTP]`;
+                return `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td><strong>${r.country}</strong> <span style="color:#a5a3bd;">(${r.dial})</span></td>
+                        <td>${r.platform}</td>
+                        <td>${r.carrier}</td>
+                        <td><strong style="color:#f472b6;">Rp ${r.price.toLocaleString("id-ID")}</strong></td>
+                        <td>
+                            <button type="button" class="btn-approve" style="padding:6px 10px;font-size:0.78rem;" onclick="openOrderModal('${labelProduk.replace(/'/g, "\\'")}', ${r.price}, 'nomor')">Order</button>
+                        </td>
+                    </tr>
+                `;
+            }).join("") + (rows.length > 150 ? `<tr><td colspan="6" style="text-align:center;font-size:0.8rem;color:#c4b5fd;background:rgba(124, 58, 237, 0.14);">Menampilkan 150 baris teratas dari ${rows.length} hasil. Ketik nama negara atau operator di kolom pencarian untuk menyaring lebih spesifik.</td></tr>` : "");
+        };
+
+        // ==========================================
+        // 2D. SUNTIK SOCIAL MEDIA (SMM) CALCULATOR & ORDER
+        // ==========================================
+        const smmServiceBasePrice = {
+            "Followers": 5000,
+            "Like": 3000,
+            "View": 4000,
+            "View Live": 3500,
+            "Share": 3000,
+            "Simpan (Save)": 2500,
+            "Comment": 4500
+        };
+
+        const smmQualityConfig = {
+            "Economy / Bot (Non-Garansi)": { mult: 1.0, note: "Kualitas hemat/bot, proses cepat, tanpa refill/garansi." },
+            "Standard HQ (Speed Cepat)": { mult: 1.45, note: "Kualitas menengah/HQ, kecepatan stabil, cocok untuk boost awal." },
+            "Real / Aktif (Low Drop)": { mult: 2.1, note: "Akun lebih natural/aktif, tingkat drop rendah." },
+            "VIP / Refill 30 Hari (Anti-Drop)": { mult: 2.85, note: "Kualitas terbaik + garansi refill 30 hari bila terjadi penurunan." }
+        };
+
+        const smmPlatformFactor = {
+            "Instagram": 1.0,
+            "Telegram": 0.95,
+            "YouTube": 1.25,
+            "Facebook": 0.95,
+            "Twitter (X)": 1.15,
+            "Discord": 1.3,
+            "WhatsApp": 1.2,
+            "TikTok": 1.05,
+            "Threads": 1.1,
+            "LinkedIn": 1.35,
+            "Twitch": 1.2,
+            "Spotify": 1.15
+        };
+
+        window.updateSmmPreview = function() {
+            const platform = document.getElementById("smmPlatform").value;
+            const service = document.getElementById("smmService").value;
+            const quality = document.getElementById("smmQuality").value;
+            const qtyMult = parseFloat(document.getElementById("smmQtyMultiplier").value || "1");
+            const qtySelectEl = document.getElementById("smmQtyMultiplier");
+            const qtyLabel = qtySelectEl.options[qtySelectEl.selectedIndex].text;
+
+            const base = smmServiceBasePrice[service] || 10000;
+            const qCfg = smmQualityConfig[quality] || { mult: 1, note: "" };
+            const pFac = smmPlatformFactor[platform] || 1;
+
+            const finalPrice = Math.max(5000, Math.round((base * qCfg.mult * pFac * qtyMult) / 500) * 500);
+
+            document.getElementById("smmSummaryTitle").innerText = `${platform} • ${service} • ${quality} (${qtyLabel})`;
+            document.getElementById("smmSummaryDesc").innerText = qCfg.note;
+            document.getElementById("smmPriceDisplay").innerText = "Rp " + finalPrice.toLocaleString("id-ID");
+        };
+
+        window.orderSelectedSmm = function() {
+            const platform = document.getElementById("smmPlatform").value;
+            const service = document.getElementById("smmService").value;
+            const quality = document.getElementById("smmQuality").value;
+            const qtySelectEl = document.getElementById("smmQtyMultiplier");
+            const qtyLabel = qtySelectEl.options[qtySelectEl.selectedIndex].text;
+            const qtyMult = parseFloat(document.getElementById("smmQtyMultiplier").value || "1");
+
+            const base = smmServiceBasePrice[service] || 10000;
+            const qCfg = smmQualityConfig[quality] || { mult: 1 };
+            const pFac = smmPlatformFactor[platform] || 1;
+            const finalPrice = Math.max(5000, Math.round((base * qCfg.mult * pFac * qtyMult) / 500) * 500);
+
+            const fullName = `Suntik ${platform} - ${service} [${quality}] (${qtyLabel})`;
+            window.openOrderModal(fullName, finalPrice, "paket");
+        };
+
+        window.saveProfile = async function() {
+            userData.nama = document.getElementById("profilNama").value.trim() || "Member";
+            userData.wa = document.getElementById("profilWA").value.trim();
+            await persistUserData();
+            alert("Profil berhasil disimpan ke database!");
+            window.closeModal("profilModal");
+        };
+
+        window.setDepositNominal = function(amount) {
+            document.getElementById("depositAmount").value = amount;
+        };
+
+        window.submitDeposit = async function() {
+            const amount = parseInt(document.getElementById("depositAmount").value, 10) || 0;
+            const method = document.getElementById("depositMethod").value;
+            if (amount <= 0) {
+                alert("Silakan pilih atau masukkan nominal deposit terlebih dahulu.");
+                return;
+            }
+
+            const tgl = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+            const nominalAngkaFormatted = amount.toLocaleString("id-ID");
+            const totalFormatted = "Rp " + nominalAngkaFormatted;
+            const historyId = "hist_" + Date.now();
+
+            const formatPesanDeposit =
+                `HALO ADMIN MAULZCY SAYA DISINI INGIN DEPOSIT\n` +
+                `Nama: ${userData.nama || "-"}\n` +
+                `Gmail: ${userData.email || "-"}\n` +
+                `Nominal: ${nominalAngkaFormatted}\n` +
+                `PEMBAYARAN: ${method}`;
+
+            window.closeModal("depositModal");
+            redirectWhatsAppDirect(formatPesanDeposit);
+
+            try {
+                userData.riwayat.unshift({
+                    id: historyId,
+                    tanggal: tgl,
+                    keterangan: `Deposit Saldo (${method})`,
+                    total: totalFormatted,
+                    status: "Menunggu Konfirmasi"
+                });
+                await persistUserData();
+
+                const requestPayload = {
+                    userUid: currentUid,
+                    userName: userData.nama || "Member",
+                    userEmail: userData.email || "-",
+                    amount: amount,
+                    method: method,
+                    tanggal: tgl,
+                    historyId: historyId,
+                    status: "Menunggu Konfirmasi",
+                    createdAt: Date.now()
+                };
+
+                if (isFirebaseConfigured && db && fbDbMod) {
+                    const newReqRef = fbDbMod.push(fbDbMod.ref(db, "depositRequests"));
+                    await fbDbMod.set(newReqRef, requestPayload);
+                } else {
+                    const list = readLocalDeposits();
+                    list.unshift({ id: "req_" + Date.now(), ...requestPayload });
+                    writeLocalDeposits(list);
+                    if (isAdmin) {
+                        depositRequests = list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        renderAdminDepositsUI();
+                    }
+                }
+            } catch (e) {
+                // Tetap lanjutkan ke WhatsApp meskipun pencatatan latar belakang mengalami kendala
+            }
+        };
+
+        // ==========================================
+        // 3. GENERATOR 1000+ NAMA RANDOM UNIK
+        // ==========================================
+        const namaDepan = [
+            "putzz", "acaa:3", "luytim", "nana lcu", "cecey imup", "mozaa", "langzz tzy", "bilzz", "nanayy cecan", "novaa",
+            "kelzz", "ell yppink", "madzzloh", "ncaalucu", "raraa citen", "mawarr iakak", "ikyzz", "satria", "memeyy gemesh", "bebeyy imup",
+            "awas ada agus", "maulzcy bawahan nanay", "peyy", "dhanzz", "manzy", "yucann kawan maulzcy", "senzz gntenk", "morgan post band", "galang dont cry", "nandaa",
+            "wanszy", "malzz 303", "ceceyy ror", "oscarr 303", "tamzz ente", "renzz", "pinzz", "nanoo", "aull", "patrick",
+            "payszy", "dindaa", "bulzz", "reyzz", "reyy 303", "henzz"
+        ];
+
+        const namaBelakang = [
+            "", "", "", "", "", "", "", "", "", "",
+            "", "", "", "", "", "", "", "", "", "",
+            "", "", "", "", "", "", "", "", "", ""
+        ];
+
+        const kotaList = [
+            "", "", "", "", "", "", "", "", "", "",
+            "", "", "", " ", "", "", "", "", "", "",
+           "", "", "", "", "", "", "", "", "", ""
+        ];
+
+        let pool1000Nama = [];
+        for (let i = 0; i < namaDepan.length; i++) {
+            for (let j = 0; j < namaBelakang.length; j++) {
+                if (pool1000Nama.length < 1000) {
+                    const kota = kotaList[(i + j) % kotaList.length];
+                    pool1000Nama.push(`${namaDepan[i]} ${namaBelakang[j]} - ${kota}`);
+                }
+            }
+        }
+
+        for (let i = pool1000Nama.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool1000Nama[i], pool1000Nama[j]] = [pool1000Nama[j], pool1000Nama[i]];
+        }
+
+        let currentNameIndex = 0;
+
+        // ==========================================
+        // 4. NOTIFIKASI TESTIMONI OTOMATIS (RATE 8.5 - 10 & ULASAN PANJANG)
+        // ==========================================
+        const produkTerbeli = [
+            "Membeli 2x Gmail Fresh Tanpa Verifikasi",
+            "Membeli 3x Gmail Verified Nomor (PVA)",
+            "Membeli Panel Ptero Unlimited (UNLI)",
+            "Membeli Nokos Indonesia Telkomsel [WhatsApp OTP]",
+            "Membeli Suntik Instagram - Followers [VIP Refill]",
+            "Membeli CapCut Pro / Premium (1 Bulan)",
+            "Membeli Mobile Legends - 86 Diamonds"
+        ];
+
+        const waktuList = ["Baru saja", "1 menit lalu", "2 menit lalu", "3 menit lalu", "5 menit lalu"];
+
+        const ulasanPelayananPanjang = [
+            "okehas amanah terus maulzcy, awalnya masi ragu eh ternyata no scam",
+            "mntep maulzcy, btw tmbhin fitur lagi bro",
+            "makasii bang uda amanah, untuk kedepannya mw jadi pelanggan :3",
+            "prosesnya sesuai instan juga ya maulzcy, mntep deh jadi enak",
+            "gokill maulzcy, keren banget kalo bukan karna lu, gua udah discam sma oranglain",
+            "fiturnya lengkap si, cuma masii kurang kalo dijadiin apk, btw udh mntep kok :3",
+            "teruntuk proses adminnya emang cepat, instan, fastrespon 24 jam, keren deh maulzcy"
+        ];
+
+        function tampilkanNotifikasiOtomatis() {
+            const toast = document.getElementById("liveToast");
+            if (!toast) return;
+            const namaPembeli = pool1000Nama[currentNameIndex];
+            currentNameIndex = (currentNameIndex + 1) % pool1000Nama.length;
+
+            const ratingAngka = clampRate(BASE_RATE + ((Math.random() - 0.35) * 0.6));
+            const bintangVisual = `★ Rate ${ratingAngka.toFixed(1).replace(".", ",")} / 10`;
+            const produk = produkTerbeli[Math.floor(Math.random() * produkTerbeli.length)];
+            const waktu = waktuList[Math.floor(Math.random() * waktuList.length)];
+            const ulasan = ulasanPelayananPanjang[Math.floor(Math.random() * ulasanPelayananPanjang.length)];
+
+            document.getElementById("toastBuyer").innerText = namaPembeli;
+            document.getElementById("toastStars").innerText = bintangVisual;
+            document.getElementById("toastProduct").innerText = produk;
+            document.getElementById("toastTime").innerText = waktu;
+            document.getElementById("toastReview").innerText = `"${ulasan}"`;
+
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 6000);
+        }
+
+        setTimeout(() => {
+            tampilkanNotifikasiOtomatis();
+            setInterval(tampilkanNotifikasiOtomatis, 9000);
+        }, 2500);
+
+        // ==========================================
+        // 5. FUNGSI ORDER PRODUK & AMBIL DATA KE WA OWNER
+        // ==========================================
+        let selectedPrice = 0;
+        let selectedUnitLabel = "akun";
+
+        window.openOrderModal = function(productName, price, unitLabel = "akun") {
+            selectedPrice = price;
+            selectedUnitLabel = unitLabel;
+            document.getElementById("modalProductName").value = productName;
+            const qtyInput = document.getElementById("modalQty");
+            const qtyLabel = document.getElementById("modalQtyLabel");
+            if (unitLabel === "akun") {
+                qtyInput.value = 10;
+                qtyLabel.innerText = "Jumlah Akun (Minimal 1)";
+            } else {
+                qtyInput.value = 1;
+                qtyLabel.innerText = `Jumlah ${unitLabel.charAt(0).toUpperCase() + unitLabel.slice(1)} (Minimal 1)`;
+            }
+            document.getElementById("modalPayment").value = "Saldo Akun";
+            window.updateTotal();
+            window.updateOrderSubmitLabel();
+            window.openFeatureModal("orderModal");
+        };
+
+        window.updateOrderSubmitLabel = function() {
+            const method = document.getElementById("modalPayment").value;
+            const btn = document.getElementById("btnSubmitOrder");
+            if (method === "Saldo Akun") {
+                btn.innerText = "Beli Sekarang (Potong Saldo) ⚡";
+            } else {
+                btn.innerText = "Konfirmasi Pembayaran via WA 🚀";
+            }
+        };
+
+        window.updateTotal = function() {
+            const qty = parseInt(document.getElementById("modalQty").value, 10) || 1;
+            const total = qty * selectedPrice;
+            document.getElementById("modalTotal").innerText = "Rp " + total.toLocaleString("id-ID");
+        };
+
+        window.processOrder = async function() {
+            const produk = document.getElementById("modalProductName").value;
+            const qty = parseInt(document.getElementById("modalQty").value, 10) || 1;
+            const payment = document.getElementById("modalPayment").value;
+            const totalNum = qty * selectedPrice;
+            const totalText = "Rp " + totalNum.toLocaleString("id-ID");
+            const tgl = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+            const orderCode = "ORD-" + Date.now().toString().slice(-6);
+
+            if (payment === "Saldo Akun") {
+                const saldoSaatIni = Number(userData.saldo) || 0;
+                if (saldoSaatIni < totalNum) {
+                    const mauTopup = confirm(`Saldo Anda (${"Rp " + saldoSaatIni.toLocaleString("id-ID")}) belum cukup untuk total ${totalText}. Buka menu Deposit Saldo sekarang?`);
+                    if (mauTopup) {
+                        window.closeModal("orderModal");
+                        window.openFeatureModal("depositModal");
+                    }
+                    return;
+                }
+
+                userData.saldo = saldoSaatIni - totalNum;
+                userData.riwayat.unshift({
+                    id: "ord_" + Date.now(),
+                    tanggal: tgl,
+                    keterangan: `Beli ${qty}x ${produk} (${orderCode})`,
+                    total: "-" + totalText,
+                    status: "Selesai"
+                });
+                await persistUserData();
+                window.closeModal("orderModal");
+
+                lastCompletedOrder = {
+                    orderCode,
+                    produk,
+                    qty,
+                    unitLabel: selectedUnitLabel,
+                    totalText,
+                    nama: userData.nama || "-",
+                    email: userData.email || "-"
+                };
+
+                document.getElementById("claimOrderSummary").innerHTML =
+                    `<strong>ID Order:</strong> ${orderCode}<br>` +
+                    `<strong>Produk:</strong> ${produk} (${qty} ${selectedUnitLabel})<br>` +
+                    `<strong>Total Terbayar:</strong> ${totalText}<br>` +
+                    `<strong>Akun Gmail Terdaftar:</strong> ${userData.email || "-"}`;
+
+                document.getElementById("deliveredModal").style.display = "flex";
+                return;
+            }
+
+            userData.riwayat.unshift({
+                id: "ord_" + Date.now(),
+                tanggal: tgl,
+                keterangan: `Order ${qty}x ${produk} (${payment})`,
+                total: totalText,
+                status: "Diproses"
+            });
+            await persistUserData();
+            window.closeModal("orderModal");
+
+            const pesan = `Halo Admin MAULZCY, saya mau order:\n\n` +
+                          `Pemesan: ${userData.nama} (${userData.email})\n` +
+                          `Produk: ${produk}\n` +
+                          `Jumlah: ${qty} ${selectedUnitLabel}\n` +
+                          `Pembayaran: ${payment}\n` +
+                          `Total: ${totalText}\n\n` +
+                          `Mohon segera diproses. Terima kasih!`;
+
+            redirectWhatsAppDirect(pesan);
+        };
+
+        window.openClaimGmailWhatsApp = function() {
+            const ord = lastCompletedOrder || {
+                orderCode: "-",
+                produk: "-",
+                qty: 0,
+                unitLabel: "item",
+                totalText: "Rp 0",
+                nama: userData.nama || "-",
+                email: userData.email || "-"
+            };
+            const text =
+                `HALO ADMIN MAULZCY, SAYA SUDAH ORDER DAN INGIN MENGAMBIL DATA / KONFIRMASI PESANAN\n` +
+                `ID Order: ${ord.orderCode}\n` +
+                `Nama: ${ord.nama}\n` +
+                `Gmail Akun: ${ord.email}\n` +
+                `Produk: ${ord.produk}\n` +
+                `Jumlah: ${ord.qty} ${ord.unitLabel || "item"}\n` +
+                `Total: ${ord.totalText}`;
+
+            redirectWhatsAppDirect(text);
+        };
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains("modal")) {
+                event.target.style.display = "none";
+            }
+        };
+    </script>
+</body>
+</html>
